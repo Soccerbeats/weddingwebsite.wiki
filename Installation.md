@@ -2,8 +2,6 @@
 
 *Portainer, plain Docker Compose, or running it locally.*
 
-## Installation
-
 ## Portainer (Recommended)
 
 The easiest way to self-host. No cloning required — Portainer pulls the pre-built image from GitHub Container Registry.

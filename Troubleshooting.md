@@ -2,8 +2,6 @@
 
 *Things that have gone wrong before, and what fixed them.*
 
-## Troubleshooting
-
 | Problem | Fix |
 |---------|-----|
 | Photos not showing | Must use `/api/photos/[filename]` path, not `/photos/[filename]` |

@@ -2,8 +2,6 @@
 
 *The private trip planner: map, itinerary, places, stays, excursions, guide.*
 
-## Honeymoon Portal
-
 `/admin/honeymoon` — a private planning tool. It is **not** a public page: there
 is no guest-facing route and no WIP toggle, so nothing here is ever visible on the
 wedding site.
@@ -47,6 +45,8 @@ tab bar stay put. Tabs that would read badly as one very wide column lay
 themselves out in responsive columns instead — Itinerary shows days two or three
 abreast, Guide does the same for regions and notes, and Settings puts its cards
 side by side rather than stretching a text input across the screen.
+
+## Dashboard
 
 **Dashboard** is the landing page — the whole trip on one screen, and it is
 literally one screen: the layout fills the window with no scrollbar and no dead
@@ -101,6 +101,8 @@ exists.
 colour with numbered badges. A panel lists each day and its stops in order, with
 numbers matching the badges, so a line on screen reads back to a real plan.
 
+## To Do
+
 **To Do tab.** A checklist for everything that isn't a place — visas, jabs,
 insurance, the house-sitter. **Ticking an item asks what happened** — a booking
 reference, an outcome, anything worth remembering — and the note shows under the
@@ -110,6 +112,8 @@ optional group, tick it off,
 set a due date, drag to reorder, hide what's done. Groups are whatever you type
 (earlier ones are offered as you go), because a fixed set of categories would be
 wrong for someone else's trip. Progress shows on the dashboard.
+
+## Map
 
 **Map tab.** The map runs **full-bleed** — it fills the whole content area edge to
 edge and top to bottom, and nothing on this tab scrolls. The filter row sits
@@ -154,6 +158,8 @@ only the categories actually on screen. Click a pin and its detail card opens in
 **top-right corner**, clear of the legend and the itinerary panel, with an *Open
 in Google Maps* link.
 
+## Stays
+
 **Stays tab.** A shortlist for accommodation. Paste (or drop) **Booking.com links
 — one per line, several at once** — and each becomes a candidate. Rate them
 **👍 Interested / 👎 Not interested** (click the active one again to clear it),
@@ -185,6 +191,8 @@ There's no import of your Booking.com favourites — that would need your accoun
 credentials, which this app should never hold. Pasting a batch of links is the
 supported route.
 
+## Excursions
+
 **Excursions tab.** Things to do — tours, classes, dives, day trips. Paste or drop
 **any link**, not just booking sites; the name and photo come from the page where
 it offers them, falling back to the URL when it doesn't. Each card carries:
@@ -200,6 +208,8 @@ Excursions are ordinary places carrying a flag, so one can also be pinned on the
 map and dropped onto a day like anything else. The flag is separate from the
 category deliberately — *what* an excursion is varies, and tying the tab to one
 category would drop anything you re-typed.
+
+## Itinerary
 
 **Itinerary tab.** **Drag a day by its ⠿ handle to reorder the trip** — the days
 renumber, their dates follow, and each day's stops travel with it. Days have
@@ -236,6 +246,8 @@ that pairs a Canggu beach club with a North Bali waterfall.
 A stop doesn't have to be a pinned place: type a free-text label for "lunch near
 the rice terraces." Deleting a place that's already scheduled **keeps the stop**
 and just unlinks it, so the itinerary never grows holes.
+
+## Places
 
 **Places tab.** The library, built for a few hundred rows: search plus filters for
 **source**, region, category, status, *needs review* and *not pinned*. Tick
@@ -309,12 +321,16 @@ to move it**; that covers the common geocoder failure of right-street-wrong-side
 without going back to Google Maps. Placing the pin by hand counts as confirming
 it and clears the review flag on its own.
 
+## Guide
+
 **Guide tab.** The half of the travel guide with no coordinates. Region write-ups
 (expand a region to edit its description) and **Know Before You Go** cards grouped
 by category — the tap-water warning, the rupiah rate, Grab vs. Gojek, the helmet
 law, **driver contacts**, and an **Itinerary ideas** card holding the suggested
 Ubud walking route. All inline-editable, all deletable; note bodies grow to fit
 rather than scrolling inside a fixed box.
+
+## Settings
 
 **Settings tab — drag the trip onto a calendar.** Two months are shown side by
 side: press on the first day you're away and release on the last. The range

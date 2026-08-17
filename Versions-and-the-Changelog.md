@@ -2,8 +2,6 @@
 
 *How versions work, the entry format, and the in-app viewer.*
 
-## Versions and the changelog
-
 **`CHANGELOG.md` is the source of truth for the app's version.** The topmost
 `vX.Y.Z` heading *is* the version — there is no number in `package.json` to keep in
 step. The button beside the **Admin Panel** heading shows it, so the panel always
