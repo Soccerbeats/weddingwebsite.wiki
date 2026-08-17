@@ -1,1 +1,32 @@
-Welcome to the weddingwebsite wiki!
+# Wedding Website — documentation
+
+Everything technical about this project lives here. The
+[README](https://github.com/Soccerbeats/weddingwebsite) is the short version,
+with the screenshots.
+
+## Setting it up
+
+- **[Installation](Installation)** — Portainer, plain Docker Compose, or running it locally.
+- **[Deployment](Deployment)** — Build, push, redeploy — and what to do when Portainer's button returns a 500.
+- **[The Demo Instance](The-Demo-Instance)** — The second stack with a fictional wedding in it, and how to fill it.
+
+## Using the admin panel
+
+- **[Guests and RSVPs](Guests-and-RSVPs)** — The guest list, bulk editing, the mailing-list export, CSV format and the RSVP flow.
+- **[Registry](Registry)** — The honeymoon fund and the Target/Amazon product registry.
+- **[Finances](Finances)** — Budget lines, payers, contributors, receipts and the payment schedule.
+- **[Honeymoon Portal](Honeymoon-Portal)** — The private trip planner: map, itinerary, places, stays, excursions, guide.
+- **[Content and Settings](Content-and-Settings)** — Nav cards, countdown modes, and the work-in-progress toggles.
+
+## How it works
+
+- **[Features](Features)** — The exhaustive feature list, public site and admin panel.
+- **[Architecture](Architecture)** — Where data lives, the database tables, and the stack it is built on.
+- **[Versions and the Changelog](Versions-and-the-Changelog)** — How versions work, the entry format, and the in-app viewer.
+- **[Development](Development)** — Local setup, the check scripts and the seeds.
+- **[Troubleshooting](Troubleshooting)** — Things that have gone wrong before, and what fixed them.
+
+---
+
+Pages are written newest-convention-first: if a page and the code disagree, the
+code is right and the page is a bug — please fix it.

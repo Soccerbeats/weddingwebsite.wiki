@@ -1,0 +1,25 @@
+### Wedding Website
+
+[Home](Home)
+
+**Setting it up**
+
+- [Installation](Installation)
+- [Deployment](Deployment)
+- [The Demo Instance](The-Demo-Instance)
+
+**Using the admin panel**
+
+- [Guests and RSVPs](Guests-and-RSVPs)
+- [Registry](Registry)
+- [Finances](Finances)
+- [Honeymoon Portal](Honeymoon-Portal)
+- [Content and Settings](Content-and-Settings)
+
+**How it works**
+
+- [Features](Features)
+- [Architecture](Architecture)
+- [Versions and the Changelog](Versions-and-the-Changelog)
+- [Development](Development)
+- [Troubleshooting](Troubleshooting)
