@@ -7,6 +7,7 @@
 - [Installation](Installation)
 - [Deployment](Deployment)
 - [The Demo Instance](The-Demo-Instance)
+- [🎭 Live demo ↗](https://weddingwebsitedemo.com)
 
 **Using the admin panel**
 

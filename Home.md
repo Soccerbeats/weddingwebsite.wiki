@@ -8,7 +8,7 @@ with the screenshots.
 
 - **[Installation](Installation)** — Portainer, plain Docker Compose, or running it locally.
 - **[Deployment](Deployment)** — Pushing to main is the deploy — and what to do when Portainer's button returns a 500.
-- **[The Demo Instance](The-Demo-Instance)** — A fictional wedding anyone can poke at, on an instance that cannot be changed.
+- **[The Demo Instance](The-Demo-Instance)** — A fictional wedding anyone can poke at, on an instance that cannot be changed. One is live at **[weddingwebsitedemo.com](https://weddingwebsitedemo.com)**.
 
 ## Using the admin panel
 

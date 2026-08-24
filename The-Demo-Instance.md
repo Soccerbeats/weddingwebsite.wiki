@@ -2,6 +2,11 @@
 
 *A fictional wedding anyone can poke at, on an instance that cannot be changed.*
 
+> ### 🎭 [weddingwebsitedemo.com](https://weddingwebsitedemo.com)
+>
+> There is one running. No login — walk into `/admin` and change anything you
+> like; a refresh puts it all back.
+
 A second stack running **the same image as production** with one environment
 variable flipped. It holds a completely fictional wedding, it has no login, and
 **nothing anyone does to it is ever saved**. That combination is the point: you

@@ -114,22 +114,27 @@ The image's own entrypoint/cmd are correct (`docker-entrypoint.sh` + `sh -c "/ap
 
 ## Redeploying the demo
 
-The demo runs beside production on **port 3001**, from
-`/data/compose/demo/docker-compose.yml` on docker-server (a copy of
-`docker/docker-compose.demo.yml`). It is not a Portainer stack.
+The public demo — **[weddingwebsitedemo.com](https://weddingwebsitedemo.com)** —
+runs on the OVH box as the Portainer stack `weddingwebsitedemo`, with Nginx Proxy
+Manager on the same machine in front of it (forwarding to `172.17.0.1:3001`,
+since the two stacks sit on different Docker networks). Redeploy it from
+Portainer, or by hand:
 
 ```bash
-ssh root@10.0.0.188
-cd /data/compose/demo
-docker compose -f docker-compose.yml pull      # app image *and* seeder
-docker compose -f docker-compose.yml up -d     # recreates web, reseeds
+ssh root@40.160.231.11
+cd /data/compose/160/v1
+docker compose pull      # app image *and* seeder
+docker compose up -d     # recreates web, reseeds
 ```
+
+A second copy runs on docker-server at `:3001` from
+`/data/compose/demo/docker-compose.yml` — not proxied, LAN only.
 
 The seed runs on every `up`, so the demo comes back holding data for whatever
 just shipped. Verify:
 
 ```bash
-curl -s localhost:3001/api/demo-status                  # {"demo":true,...}
+curl -s https://weddingwebsitedemo.com/api/demo-status   # {"demo":true,...}
 curl -s -o /dev/null -w '%{http_code}\n' -X PATCH \
   -H 'Content-Type: application/json' -d '{"id":1,"guest_name":"x"}' \
   localhost:3001/api/admin/guest-list                   # 200, and nothing changes

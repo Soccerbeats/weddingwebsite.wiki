@@ -66,7 +66,10 @@ showcase: no login, the admin panel open to everyone, a banner across the top of
 every page, and **every write answered but never stored** — so a visitor can
 change anything they like and a refresh brings the seeded data back. The flag is
 refused unless the database is actually the demo's, so a production instance
-cannot fall into it. Full write-up: [The demo instance](The-Demo-Instance).
+cannot fall into it. There is one live at
+**[weddingwebsitedemo.com](https://weddingwebsitedemo.com)** — every feature on
+this page is on it, and you need no password to look. Full write-up:
+[The demo instance](The-Demo-Instance).
 
 ---
 
