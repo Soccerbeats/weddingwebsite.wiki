@@ -395,7 +395,7 @@ calendar's day card, or in the map's split-view column — and the full place ed
 opens: name, type, region, country, status, the pin on its own map, notes, address,
 source, price and links. Noticing a wrong address while reading a day no longer
 means leaving the day, finding the place in the Places tab, and finding your way
-back. The same edit is on the stop's ⋯ menu as **Edit <place name>**, so it is
+back. The same edit is on the stop's ⋯ menu as **Edit `<place name>`**, so it is
 discoverable rather than only hoverable, and the day's **Base gets a ✎** beside it
 — the base is a place too, and it was the one place on the card with no way in.
 Stops with no place behind them are still edited inline where they sit.
