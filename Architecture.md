@@ -53,6 +53,28 @@ encodes a decision:
   useful as "DPS → SIN, 14:05" long before anyone pins it. The map simply doesn't
   draw the legs it cannot place.
 
+## Auth
+
+One admin password (`ADMIN_PASSWORD`), a JWT session in an HTTP-only cookie, and
+`src/middleware.ts` deciding who gets in. It covers two things:
+
+- **`/admin/*`** — no cookie, no admin panel; it also redirects non-admins away
+  from pages marked work-in-progress.
+- **`/api/admin/*`** — the cookie is required for **every method, GET
+  included**. Those endpoints hold names, addresses, phone numbers and dietary
+  requirements, so reading them matters as much as writing them.
+
+Three GETs are allowlisted as public, in a named set in that file:
+`site-config`, `registry-items` and `timeline`. They sit under `/api/admin/` by
+an accident of naming but back the public pages — the nav and the RSVP form read
+the site config, the registry page reads the registry, our-story reads the
+timeline — and each returns content already rendered publicly. **Adding to that
+list makes something world-readable.**
+
+New rules belong in the middleware rather than in the route handlers: one place
+covers every route, including the ones added next month. Until v0.9.35 the API
+half of this did not exist, and the entire admin API answered anonymous requests.
+
 ## Demo mode
 
 An instance is the demo when **`DEMO_MODE=true`** *and* the database in

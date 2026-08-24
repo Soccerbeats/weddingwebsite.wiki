@@ -7,6 +7,9 @@
 | Photos not showing | Must use `/api/photos/[filename]` path, not `/photos/[filename]` |
 | Thumbnails show broken-image icons | `/api/photos/<file>/thumb` is 404ing. Run `npm run check:photos` — it exercises thumbs, full-size, `?w=` resize and the traversal guard against the route handler directly. In `src/app/api/photos/[...filepath]/route.ts` the trailing `thumb` segment must be stripped **before** the `fs.existsSync()` check, or it stats `<file>/thumb` and 404s everything |
 | Can't log in | Verify `ADMIN_PASSWORD` env var; try incognito |
+| An admin page shows no data, or a save silently fails | The API now returns **401** without the admin cookie. Check the browser has it (HttpOnly, SameSite=Lax) and that the session hasn't expired — the token lasts 2 hours. A page that fetches an admin endpoint from *public* code will 401 unless the endpoint is one of the three allowlisted reads in `src/middleware.ts` |
+| A public page lost its content after a deploy | It probably reads an `/api/admin/*` endpoint that is not allowlisted. The allowlist is `PUBLIC_ADMIN_READS` in `src/middleware.ts`; only add a read whose content is already public |
+| The dev server loads but nothing works — buttons dead, forms submit as GETs | Every chunk is 403ing: the origin you are browsing is not in `allowedDevOrigins` in `next.config.ts`. Next 16.3 enforces this where 16.0 only warned, and it bites the docker dev stack because it is reached by the server's LAN address |
 | RSVP not found | Guest name must match guest_list exactly (case-insensitive) |
 | Registry fetch blank | Amazon blocks scrapes — fill in manually after fetch attempt |
 | WIP page showing | Admin → WIP Control → toggle page to Live |
