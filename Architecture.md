@@ -36,6 +36,54 @@
 | `honeymoon_places` | The candidate library — coordinates, category, status, links |
 | `honeymoon_days` / `honeymoon_stops` / `honeymoon_travel` | Itinerary: numbered days, ordered stops, travel legs |
 | `honeymoon_notes` | Know Before You Go cards (money, water, transport, culture) |
+| `honeymoon_todos` | The trip checklist — visas, jabs, insurance |
+| `honeymoon_categories` | Your own place categories, with their map colours |
+
+Three columns on those honeymoon tables are worth knowing about, because each one
+encodes a decision:
+
+- **`honeymoon_places.rank`** — where a stay sits in the shortlist's own ranking
+  (1 is the favourite, `NULL` unranked). Deliberately *not* `sort_order`: that one
+  orders the whole place library, and ranking hotels must not reshuffle it.
+- **`honeymoon_travel.arrive_day_offset`** — how many days after departure a leg
+  lands (0 same day, 1 a red-eye). Relative to the leg's own day rather than an
+  absolute date, so inserting or reordering days can't strand an arrival on the
+  wrong one.
+- **`honeymoon_travel.from_lat/lng` + `to_lat/lng`** — nullable, because a leg is
+  useful as "DPS → SIN, 14:05" long before anyone pins it. The map simply doesn't
+  draw the legs it cannot place.
+
+## Demo mode
+
+An instance is the demo when **`DEMO_MODE=true`** *and* the database in
+`DATABASE_URL` is named `demo` — both, checked in `src/lib/demo.ts`, which logs
+once and returns `false` when the second half fails. Every default fails towards
+"this is production".
+
+| Piece | Where |
+|---|---|
+| The flag, server-side | `src/lib/demo.ts` — `isDemoMode()`, `demoStatus()` |
+| The flag, in the browser | `src/lib/demoClient.ts` → `GET /api/demo-status` (cached per page load) |
+| Dropping writes, and opening `/admin` | `src/middleware.ts` |
+| The banner | `src/components/DemoBanner.tsx` |
+| Room for the banner | `--demo-banner-h`, set on `:root` in `src/app/layout.tsx` |
+
+**Writes are blocked in the middleware**, not in the 26 routes that write: one
+place covers every route including ones added later, so a new feature cannot
+forget to be immutable. That is also what makes running with no login safe. The
+matcher therefore covers `/api/:path*` as well as `/admin/:path*`; on a normal
+instance those API requests fall straight through.
+
+**The browser cannot be told the flag directly.** It depends on `DATABASE_URL`,
+which is not shipped to the client, and a `NEXT_PUBLIC_` mirror would be a second
+source of truth able to disagree with the real one — for a flag whose job is "is
+it safe to drop writes", not a trade worth making. Hence the tiny status endpoint.
+
+**The banner's height is stated once.** It is `--demo-banner-h` (`1.75rem` in
+demo, `0px` otherwise), and everything that measures from the top of the window
+reads it: the nav bar and its scrolled island, the mobile drawer, and the fixed
+admin shell. Nothing hard-codes 28px, so the banner cannot end up sitting on top
+of the nav again.
 
 ## Tech Stack
 
@@ -44,7 +92,7 @@
 - **Database**: PostgreSQL 15
 - **Auth**: Cookie-based with bcrypt
 - **File Storage**: Docker volumes, served via API route
-- **Deployment**: Docker multi-stage build → GitHub Container Registry → Portainer
+- **Deployment**: GitHub Actions builds the multi-stage image on every merge to `main` → GitHub Container Registry → Portainer pulls `:latest`
 
 ---
 

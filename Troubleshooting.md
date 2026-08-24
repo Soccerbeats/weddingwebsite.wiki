@@ -11,6 +11,11 @@
 | Registry fetch blank | Amazon blocks scrapes — fill in manually after fetch attempt |
 | WIP page showing | Admin → WIP Control → toggle page to Live |
 | Build fails | Run `rm -rf .next` then rebuild — stale cache causes false errors |
+| Demo instance is saving changes | `DEMO_MODE` was refused. The flag needs the database in `DATABASE_URL` to be named `demo`; check the container's logs for the one-line refusal. A demo that is *actually* read-only always shows the banner, so banner + persisted writes is impossible |
+| Demo shows the banner but no data | The one-shot `seed` service failed. `docker logs wedding-seed-demo` — usually the database wasn't up yet, and `docker compose up -d` again re-runs it |
+| Demo redeploy hits a port clash | Something else is already on 3001 — most likely a copy of the stack under a different project name. `docker ps --filter publish=3001`, and bring the old one down. The demo compose file pins `name: weddingdemo` so it keeps the same volumes |
+| A merge to `main` didn't publish an image | Check the **Wedding Planner** run in Actions. A malformed `CHANGELOG.md` fails `check:changelog` before the image is built; the published version tag comes from its topmost heading |
+| Map pins don't respond to clicks | Fixed in v0.9.15, but the shape is worth knowing: Leaflet markers are focusable by default, and focusing one on a map that runs past the bottom of the window scrolls it out from under the cursor between mousedown and mouseup. Markers are created with `keyboard: false` |
 
 ## Backup
 

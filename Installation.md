@@ -2,7 +2,31 @@
 
 *Portainer, plain Docker Compose, or running it locally.*
 
-## Portainer (Recommended)
+The image is published to GitHub Container Registry on every merge to `main`, so
+there is nothing to build. Everything Docker-related lives in **`docker/`**.
+
+## Docker Compose, from the repository
+
+The shortest route, and the one the README quotes:
+
+```bash
+git clone https://github.com/Soccerbeats/weddingwebsite.git
+cd weddingwebsite
+cp docker/.env.example docker/.env     # set POSTGRES_PASSWORD and ADMIN_PASSWORD
+docker compose -f docker/docker-compose.prod.yml up -d
+```
+
+Then `http://localhost:3000`, and `/admin` with the password you set.
+
+Three compose files, and it matters which:
+
+| File | What it is |
+|---|---|
+| `docker/docker-compose.prod.yml` | **Production.** Pulls the published image |
+| `docker/docker-compose.yml` | Development. Builds from source |
+| `docker/docker-compose.demo.yml` | The read-only demo — see [The demo instance](The-Demo-Instance) |
+
+## Portainer
 
 The easiest way to self-host. No cloning required — Portainer pulls the pre-built image from GitHub Container Registry.
 
@@ -11,8 +35,6 @@ The easiest way to self-host. No cloning required — Portainer pulls the pre-bu
 Give it a name (e.g. `wedding`) and paste the following into the Web editor:
 
 ```yaml
-version: '3.8'
-
 services:
   web:
     image: ghcr.io/soccerbeats/weddingwebsite:latest
@@ -67,36 +89,24 @@ volumes:
 
 ---
 
-## Docker Compose (without Portainer)
-
-```bash
-git clone https://github.com/Soccerbeats/weddingwebsite.git
-cd weddingwebsite
-
-# Set your environment variables
-export ADMIN_PASSWORD=yourStrongPassword!
-export POSTGRES_USER=wedding_user
-export POSTGRES_PASSWORD=yourDbPassword!
-export POSTGRES_DB=wedding_db
-export DATABASE_URL=postgresql://wedding_user:yourDbPassword!@db:5432/wedding_db
-
-docker-compose -f docker-compose.prod.yml up -d
-```
-
-Site will be available at `http://localhost:3000`.
-
----
-
 ## Local Development
 
 ```bash
 git clone https://github.com/Soccerbeats/weddingwebsite.git
 cd weddingwebsite
 npm install
-cp .env.example .env.local   # fill in values
-npm run dev
+
+# A Postgres to point at — anything will do
+docker run -d --name wed-db -e POSTGRES_USER=wed -e POSTGRES_PASSWORD=wed \
+  -e POSTGRES_DB=wed -p 5432:5432 postgres:15-alpine
+
+DATABASE_URL=postgresql://wed:wed@localhost:5432/wed ADMIN_PASSWORD=dev npm run dev
 # open http://localhost:3000
 ```
+
+`npm run dev` doesn't apply the schema (the container does that on boot), so
+apply it once by hand: `psql … < database/init.sql`. More in
+[Development](Development).
 
 ---
 

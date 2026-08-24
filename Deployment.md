@@ -1,21 +1,51 @@
 # Deployment
 
-*Build, push, redeploy — and what to do when Portainer's button returns a 500.*
+*Pushing to main is the deploy — and what to do when Portainer's button returns a 500.*
 
-## Deployment (Portainer Production)
+## The pipeline
+
+**A merge to `main` publishes the image.** There is no laptop step: GitHub Actions
+runs the build, and the "Wedding Planner" workflow (`.github/workflows/ci-cd.yml`)
+pushes to GitHub Container Registry.
+
+| Event | What happens |
+|---|---|
+| Pull request (incl. forks) | Image is **built, never pushed** — no credentials needed |
+| Push to `main` | Publishes `:latest`, `:v<CHANGELOG version>` and `:sha-<short sha>` |
+| Push to `develop` | Builds only |
+| `v*` tag | Publishes the version and sha tags — **never moves `:latest`** |
+
+`:latest` is what the Portainer stack pulls, so only `main` is allowed to move it.
+A tag marks a *past* release (`git tag v0.9.5 <old sha>`), and if tagging moved
+`:latest` the next redeploy would quietly ship old code.
+
+The version in the tag comes from the topmost `vX.Y.Z` heading in `CHANGELOG.md`,
+the same way the admin panel decides what version it is — so stamp the changelog
+in the same commit. The workflow also runs `npm run build` and
+`npm run check:changelog`, so a broken commit or a malformed entry fails there
+rather than in a container.
+
+A second workflow, **"Demo Instance"** (`.github/workflows/demo-deploy.yml`),
+waits for that image and then builds and publishes the seeder
+(`ghcr.io/soccerbeats/weddingwebsite-seeder:latest`), so the demo can reseed
+itself with data for whatever just shipped. See [The demo instance](The-Demo-Instance).
+
+So the deploy loop is:
+
+1. Commit with a stamped `CHANGELOG.md` entry, push to `main`.
+2. Wait for the run to go green — the image is published.
+3. **Pull and redeploy** in Portainer (or the manual compose command below).
+
+Building by hand is still possible and is occasionally the fastest way to test a
+Dockerfile change, but it is no longer how anything gets deployed:
 
 ```bash
-# Build and push (--cache-from speeds up repeat builds significantly)
-docker pull ghcr.io/soccerbeats/weddingwebsite:latest 2>/dev/null || true && \
-docker build --cache-from ghcr.io/soccerbeats/weddingwebsite:latest --target production \
-  -t ghcr.io/soccerbeats/weddingwebsite:latest . && \
-docker push ghcr.io/soccerbeats/weddingwebsite:latest
-
-# Then in Portainer: Pull and redeploy
+docker build --target production -f docker/Dockerfile \
+  -t ghcr.io/soccerbeats/weddingwebsite:latest .
 ```
 
 > ⚠️ Always use image name `ghcr.io/soccerbeats/weddingwebsite:latest` — do not change it.
-> The Dockerfile runs `npm run build` internally — no need to run it locally before `docker build`.
+> The Dockerfile runs `npm run build` internally, so there is no local build step first.
 
 ## If Portainer's "Pull and redeploy" returns 500
 
@@ -81,6 +111,33 @@ docker compose -p weddingwebsite --env-file stack.env -f docker-compose.yml ps
 ```
 
 The image's own entrypoint/cmd are correct (`docker-entrypoint.sh` + `sh -c "/app/init-db.sh && node server.js"`) — do not override them.
+
+## Redeploying the demo
+
+The demo runs beside production on **port 3001**, from
+`/data/compose/demo/docker-compose.yml` on docker-server (a copy of
+`docker/docker-compose.demo.yml`). It is not a Portainer stack.
+
+```bash
+ssh root@10.0.0.188
+cd /data/compose/demo
+docker compose -f docker-compose.yml pull      # app image *and* seeder
+docker compose -f docker-compose.yml up -d     # recreates web, reseeds
+```
+
+The seed runs on every `up`, so the demo comes back holding data for whatever
+just shipped. Verify:
+
+```bash
+curl -s localhost:3001/api/demo-status                  # {"demo":true,...}
+curl -s -o /dev/null -w '%{http_code}\n' -X PATCH \
+  -H 'Content-Type: application/json' -d '{"id":1,"guest_name":"x"}' \
+  localhost:3001/api/admin/guest-list                   # 200, and nothing changes
+```
+
+If that second command *does* change something, `DEMO_MODE` was refused — check
+the database in `DATABASE_URL` is named `demo`. See
+[The demo instance](The-Demo-Instance).
 
 ---
 

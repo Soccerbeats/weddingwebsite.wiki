@@ -28,7 +28,7 @@ they are cheap to run before a commit.
 |---|---|
 | `npm run check:types` | `tsc --noEmit` over the app *and* the scripts |
 | `npm run lint` | ESLint |
-| `npm run check:honeymoon` | Distances, date maths, URL parsing, the calendar grid, `.ics` output, search ranking, seed integrity — 225 assertions |
+| `npm run check:honeymoon` | Distances, date maths, URL parsing, the calendar grid, `.ics` output, travel arcs and overnight legs, stay ranking, search ranking, seed integrity — 257 assertions |
 | `npm run check:changelog` | The changelog parser against fixtures *and* the real `CHANGELOG.md` — 56 assertions |
 | `npm run check:photos` | The photo route: thumbs, resizing, 404s, the traversal guard |
 | `npm run check:finance` | Budget arithmetic |
@@ -47,6 +47,25 @@ cannot parse and render as raw `**` in the in-app viewer.
 | `npm run seed:honeymoon` | Loads the bundled Bali/Singapore travel guide into the honeymoon portal — 7 regions, 224 places, 12 notes. Idempotent: it matches on place name and skips anything already there, so it never reverts an edit. |
 | `npm run seed:demo -- --yes-wipe` | Fills an instance with a completely fictional wedding. **Destructive.** See [The demo instance](The-Demo-Instance). |
 
+## Running it as the demo
+
+`DEMO_MODE=true` makes an instance read-only and login-free. The flag is refused
+unless the database in `DATABASE_URL` is named `demo`, so to try it locally the
+database has to be called that:
+
+```bash
+docker run -d --name demo-db -e POSTGRES_USER=demo -e POSTGRES_PASSWORD=demo \
+  -e POSTGRES_DB=demo -p 5433:5432 postgres:15-alpine
+
+DATABASE_URL=postgresql://demo:demo@localhost:5433/demo \
+  DEMO_MODE=true ADMIN_PASSWORD=demo npm run dev
+```
+
+Writes under `/api/` are then answered but never stored, `/admin` needs no
+password, and a banner says so. Details in
+[The demo instance](The-Demo-Instance); the flag itself is `src/lib/demo.ts`
+(server) and `src/lib/demoClient.ts` (browser, via `/api/demo-status`).
+
 ## Conventions worth knowing
 
 - **`CHANGELOG.md` is the source of truth for the version.** There is no number in
@@ -57,9 +76,18 @@ cannot parse and render as raw `**` in the in-app viewer.
 - **Photos are served through `/api/photos/[...]`, never `/photos/…`** — with
   standalone output, files written into a volume at runtime are not served
   statically. See [Architecture](Architecture).
-- `CLAUDE.md` in the repository root carries the working agreements for this
-  project: the deploy loop, the changelog rules, and the traps that have cost
-  time before.
+- **`AGENTS.md` in the repository root carries the working agreements** for this
+  project — the deploy loop, the changelog rules, and the traps that have cost
+  time before. It follows [agents.md](https://agents.md); `CLAUDE.md` is a
+  symlink to it, so there is one file and not two to keep in step. (If `CLAUDE.md`
+  ever shows up as a 9-byte text file, git was cloned with
+  `core.symlinks=false` — `git config core.symlinks true`, delete it, check it
+  out again.)
+- **Docker lives in `docker/`** — `Dockerfile`, the three compose files and
+  `.env.example`. The build context stays the repository root, so builds are
+  `-f docker/Dockerfile .`.
+- **Pushing to `main` is the deploy.** GitHub Actions builds and publishes the
+  image; nothing is built on a laptop. See [Deployment](Deployment).
 
 ---
 

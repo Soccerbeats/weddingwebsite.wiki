@@ -1,6 +1,6 @@
 # Honeymoon portal
 
-*The private trip planner: map, itinerary, places, stays, excursions, guide.*
+*The private trip planner: map, itinerary, travel, places, stays, excursions, guide.*
 
 `/admin/honeymoon` — a private planning tool. It is **not** a public page: there
 is no guest-facing route and no WIP toggle, so nothing here is ever visible on the
@@ -69,9 +69,9 @@ many it couldn't price, and ignores nights and headcount — it's a sense of sca
 not a budget, and it says so on the card.
 
 **Every tab is its own URL** — `/admin/honeymoon`, `/map`, `/itinerary`,
-`/places`, `/stays`, `/excursions`, `/guide`, `/settings`. A refresh keeps you where you were, and each
-view is bookmarkable. One shared data load backs all six, so moving between them
-doesn't refetch.
+`/travel`, `/places`, `/stays`, `/excursions`, `/checklist`, `/guide`,
+`/settings`. A refresh keeps you where you were, and each view is bookmarkable.
+One shared data load backs them all, so moving between them doesn't refetch.
 
 **The map keeps your view.** Toggling layers never re-frames it — pan and zoom
 are yours once you've set them. The map fits itself when you arrive at the page,
@@ -101,6 +101,28 @@ exists.
 colour with numbered badges. A panel lists each day and its stops in order, with
 numbers matching the badges, so a line on screen reads back to a real plan.
 
+**The overlay opens minimised.** Pressing 🗓 asks for the routes *on the map*, and
+a panel that immediately covered the top-left corner of them was in the way of the
+thing it was describing. The corner keeps a **🗓 Itinerary · N days** button
+instead; click it to open the list, and — to put it back. Both sit clear of
+Leaflet's zoom control, which the old panel used to cover.
+
+**Travel legs are drawn as curved dashed arcs** in each mode's own colour and
+dash, with its icon at the top of the arc: a flight is a fine dotted bow in blue,
+a boat a longer dash in cyan, a car amber, a train violet, a walk a near-straight
+green stipple. They follow the itinerary overlay rather than having a toggle of
+their own — "show me the days" and "show me how I get between them" are one
+question.
+
+**The curve is load-bearing, not decoration.** A straight line between two pins is
+exactly what a day route looks like, and two legs between the same pair of
+airports — out on the Monday, back on the Friday — would sit on top of each other
+and read as one. The bow is always to the same side of the direction of travel, so
+an outbound and a return separate themselves; a flight bows most and a walk barely
+at all, because a hundred-metre stroll drawn as an arc would be a lie about the
+route. Legs with no coordinates simply aren't drawn, and the counts line says how
+many are.
+
 ## To Do
 
 **To Do tab.** A checklist for everything that isn't a place — visas, jabs,
@@ -119,6 +141,34 @@ wrong for someone else's trip. Progress shows on the dashboard.
 edge and top to bottom, and nothing on this tab scrolls. The filter row sits
 above it; the legend, the selected-place card and the lasso actions float *over*
 the map rather than taking height from it.
+
+**⊞ Split** turns this tab into all three planning tabs at once: the itinerary
+down the left in a single column, the place library down the right, the map still
+holding the middle. It is for the part of planning you cannot do one tab at a
+time — putting a place on a day while looking at where it actually is, and
+watching the day you just changed redraw beside it.
+
+The two side columns are **the real tabs, not summaries of them**: inline edits,
+drag-to-reorder, the overflow menus, bulk selection and the place editor all work
+exactly as they do on their own pages, and each carries a `Full tab ↗` link out.
+**Both dividers drag** — grab the gutter either side of the map, and each column
+is clamped against the others so the map can be squeezed to 320px but never out
+of existence; arrow keys move a focused divider in 24px steps. Split state and
+both widths are remembered per browser (how you lay out a screen is about your
+screen, not about the trip). Below 1024px the columns are suppressed and the map
+keeps the screen.
+
+**Every day in that itinerary column has a ◎ Map button** that moves the map to
+that day's stops, switching the route overlay on if it isn't already — either
+half alone is only half an answer, since a viewport that jumps somewhere without
+the numbered line arrives as an anonymous cluster of pins. The other pins stay
+put: this moves the map, it doesn't filter it. A day with nothing pinned has the
+button disabled and says why.
+
+**The map flies rather than cuts.** That button, and **⤢ Fit**, animate from
+wherever the map is to where it is going, pulling back through wider zooms on the
+way and settling in — the arc is what tells you *where* you just went. Arriving
+at the page still frames instantly.
 
 **Lasso select.** Hit **◯ Lasso select** and drag to draw a freehand loop around
 any pins you want; everything inside is selected and gets a dark ring. A floating
@@ -162,9 +212,96 @@ in Google Maps* link.
 
 **Stays tab.** A shortlist for accommodation. Paste (or drop) **Booking.com links
 — one per line, several at once** — and each becomes a candidate. Rate them
-**👍 Interested / 👎 Not interested** (click the active one again to clear it),
-filter by rating, and add price and notes inline. **Preview** opens the listing
-in a popup inside the portal, with an *Open in a tab* escape hatch.
+**👍 Interested / 😐 Mid tier / 👎 Not interested** (click the active one again to
+clear it), filter by rating, and add price and notes inline. **Preview** opens the
+listing in a popup inside the portal, with an *Open in a tab* escape hatch.
+
+Mid tier exists because most of a shortlist is neither a yes nor a no, and forcing
+those into one or the other threw away the distinction you were trying to record.
+Excursions, the map's bulk **Rating** menu and Places' all offer the same three,
+since a rating you can set on one tab but not filter on another is a trap.
+
+**Sorting**, remembered per browser: **Recently added** (the default), **Price:
+low first**, **Name: A → Z**, **Status: booked first**, and **My ranking**. It
+composes with the rating filters rather than replacing them. Newest-first is the
+default because a shortlist is worked from the top — the listing you just pasted
+is the one you want to look at. A stay with **no price sorts last, not first**: a
+blank price is not "free", and floating the unpriced to the top of a cost sort
+buries the cheapest real option. Every sort falls back to the name, so equal rows
+keep a stable order.
+
+### A map beside the list
+
+**A map down the right-hand side** holds every stay that has a location and frames
+all of them. It re-frames when the *set* of stays changes — locating one, deleting
+another — but never on an ordinary edit, because the viewport is yours once you
+have panned it.
+
+- **Click a stay's photo and its pin lights up**: bigger, ringed, raised above the
+  others, and panned into view by the smallest amount that works, so a pin already
+  on screen never moves. Click again to let go. A stay with no photo gets a
+  **◎ Show on the map** link, so the two aren't different features.
+- **Click a pin and its card comes to you**: scrolled to the middle of the list and
+  ringed. If the current filter was hiding that stay, the filter gives way — you
+  asked for that one specifically.
+- The map is deliberately **not filtered** with the list. It answers "where are
+  these, relative to each other", which a map that empties out when you tick
+  👍 Interested cannot: filtering narrows the list, the map highlights. It doesn't
+  cluster either — a "5" badge over Canggu would hide the very pin you clicked a
+  photo to find.
+
+**The divider drags**, left and right, and the cards answer to the width of *their
+own column* rather than the window's — the only thing that can be right once the
+divider moves, since the same 1600px screen holds one column of cards or three
+depending on where you put it. One column under 42rem, two to 64rem, **three
+above**. The width is remembered per browser. Below 1280px there is no divider:
+the map stacks under the list, where a 260px-wide map would be no use to anybody.
+
+### Ranking
+
+**① Ranking** turns the card grid into one column of thin rows — position, photo,
+name, address, rating, status, price aligned down the right — and you drag a row by
+its ⠿ handle to move it. First is #1. Ordering things is a job for a list:
+dragging inside a wrapping grid means moving a card three positions to shift it
+one. The rank also shows as a `#3` beside the name in the card view.
+
+The photos in those rows are **288×96 and run flush from the top of the row to the
+bottom**, so nothing frames them — a 3:1 window onto a 3:2 photo, keeping the
+middle band and cropping the sky and the floor, which is the part of a hotel
+picture worth looking at. They step back to 144px once the list column itself is
+under 42rem. A stay whose listing gave no photo keeps the same footprint, so the
+names still line up down the list.
+
+**In the ranking view each map pin carries its position** — #1 in the circle for
+your favourite, on down — so the map becomes the same ordered list as the rows
+beside it, and you can see whether your top three are all on one side of the
+island. Only in that view: in the card view the rank is already on the card. A
+drag renumbers the pins with the rows, immediately.
+
+Two rules that stop a ranking from lying to you. **Every drag ranks the whole
+shortlist**, not just the two rows that moved — otherwise the first drag leaves one
+ranked stay and a tail of nulls that sorts arbitrarily. And the ranking view
+**ignores the rating filters and says so**, because ranking inside a filtered
+subset would renumber those rows 1..n and leave the hidden ones holding stale
+numbers. **Clear ranking** puts everything back to unranked.
+
+### Where a stay's location comes from
+
+**A booking link gives up its address and its map pin.** The metadata fetch reads
+the listing's JSON-LD — Booking.com publishes a `Hotel` block with a full postal
+address — plus the map centre it drops its own pin on, which is where the
+coordinates come from, since their JSON-LD carries no `geo`. A pasted link
+therefore arrives already knowing where it is.
+
+**Get locations for N** does the same for a shortlist you already have: it walks
+every stay whose listing hasn't been asked yet, fills in the address and the pin,
+and reports how many it found. Cards show 📍 or say **no pin**, so it is obvious
+what the map is still missing. Coordinates that come from a listing are marked
+**reviewed** rather than "needs review" — they are the listing's own location, not
+a geocoder's guess at a name.
+
+Stays that are past **Idea** show their status chip on the card, so the status sort
+doesn't look arbitrary.
 
 Type a bare number into a stay's price field and it tidies itself on Enter —
 `250` becomes **$250 per night**, `1200` becomes **$1,200 per night**. Anything
@@ -202,7 +339,7 @@ it offers them, falling back to the URL when it doesn't. Each card carries:
 - **Cost** — type `120` and it becomes **$120**. No unit is invented, because an
   excursion might be per person, per couple or per boat; type
   `120 per person` and it stays exactly as typed
-- Notes, a 👍/👎 rating, and a **Preview** popup
+- Notes, a 👍 / 😐 / 👎 rating, and a **Preview** popup
 
 Excursions are ordinary places carrying a flag, so one can also be pinned on the
 map and dropped onto a day like anything else. The flag is separate from the
@@ -215,6 +352,12 @@ category would drop anything you re-typed.
 renumber, their dates follow, and each day's stops travel with it. Days have
 their own handle in the header so dragging a day never fights the stop handles
 or the inline text fields inside it.
+
+**A day can be inserted where you need it** — *Add a day before day 4* / *Add a
+day after day 4*, from that day's ⋯ menu. The trip renumbers around it and every
+following date shifts along; the days either side keep their stops, legs and
+notes. Until this existed the only way to make a day was to append one to the end
+and drag it up the trip.
 
 Each day also takes a **note** (via its ⋯ menu) and so does each stop — for the
 booking ref, what to bring, who to ask for. **Duplicate day** copies a day's
@@ -246,6 +389,72 @@ that pairs a Canggu beach club with a North Bali waterfall.
 A stop doesn't have to be a pinned place: type a free-text label for "lunch near
 the rice terraces." Deleting a place that's already scheduled **keeps the stop**
 and just unlinks it, so the itinerary never grows holes.
+
+**A stop is a way into the place it points at.** Click a stop's name — here, in the
+calendar's day card, or in the map's split-view column — and the full place editor
+opens: name, type, region, country, status, the pin on its own map, notes, address,
+source, price and links. Noticing a wrong address while reading a day no longer
+means leaving the day, finding the place in the Places tab, and finding your way
+back. The same edit is on the stop's ⋯ menu as **Edit <place name>**, so it is
+discoverable rather than only hoverable, and the day's **Base gets a ✎** beside it
+— the base is a place too, and it was the one place on the card with no way in.
+Stops with no place behind them are still edited inline where they sit.
+
+## Travel
+
+**Travel tab.** Every flight, boat, car, train and walk of the trip in one list, in
+trip order — each with the day it leaves on, its real date, its times, the day it
+lands, and whether the map can draw it yet. Booking travel is its own afternoon:
+you sit down with six confirmation emails, and doing that through the itinerary
+meant opening six day cards. Counts by mode sit at the top, so *"two flights and a
+boat"* is visible without reading the list. **Add a leg** from here too: pick the
+day it leaves, pick how you are travelling, press **+ Add leg**, and it appears on
+that day's card in the itinerary at the same moment.
+
+**The legs are still on the itinerary, and still editable there.** This is a second
+*view* of the same rows, not a second store — one leg editor rendered over one
+record, so an edit in either place is the same edit.
+
+### Looking up where a leg goes
+
+Each end gets a **Find**, and the search goes out **with the leg's mode**: a
+flight's ends are looked up as airports, a boat's as ferry terminals, a train's as
+stations. That is what makes **DPS** resolve to Ngurah Rai International rather
+than — as Nominatim answers a bare three-letter code — a boundary in China.
+Several hits are offered with their type and coordinates, since the second result
+for an airport code is regularly a hotel by the runway.
+
+**Finding a place does not overwrite what you typed.** `DPS → SIN` is the right
+label for a leg; *"Ngurah Rai International Airport, Jalan Cucak Rowo, Tuban,
+Denpasar, Badung, Bali, Indonesia"* is not. The lookup sets the pin and leaves the
+text alone — the exception being a pasted link, which is nobody's idea of a label.
+Each end shows its coordinates once found, with a **clear** to forget them. Widening
+a search can find *less* (there is no such object as "Sanur ferry terminal" while
+"Sanur" resolves fine), so the geocoder retries the original query when the
+widened one comes back empty.
+
+### A leg can land on another day
+
+Every leg has a **Lands** control — *same day*, *next day (+1)*, *two days later*,
+*three days later* — so a 23:40 departure arriving at 06:20 is expressible. Until
+this existed, an overnight flight had to be entered as landing hours *before* it
+took off.
+
+**It is an offset, not a date.** A leg hangs off a day, and the days renumber
+whenever one is inserted or dragged; "one day after this one" survives that, "the
+14th" does not.
+
+**The day it lands says so, everywhere:**
+
+- the departure day carries a **+1 day** badge and a line spelling it out —
+  *"Leaves day 1 at 11:40 PM (Sat, Sep 12), lands day 2 at 6:20 AM (Sun, Sep 13)"*
+- the arrival day, which would otherwise look like a free morning, gets
+  *"Arrives 6:20 AM at DPS — the flight that left on day 1 at 11:40 PM"*
+- the calendar marks the departure cell **+1d** and shows a ↓ arrival line on the
+  day it lands
+- the print sheet prints both, the map's leg popup says how many days it takes,
+  and the `.ics` export writes `DTEND` on the arrival *date*, so an overnight
+  flight imports as one event across midnight
 
 ## Places
 
@@ -339,10 +548,25 @@ shades as you drag, either end can be picked up and moved afterwards, and
 
 Setting the range **builds the day rows to match it**, which is the point — a
 fourteen-night trip stops being fourteen presses of *+ Add day*. Moving the whole
-range shifts every date and touches nothing else. Shortening it deletes the
-trailing days, and says exactly what is on them first (*"Days 12–14 would be
-deleted, along with 7 stops and 1 travel leg"*). **Clear dates** goes back to
+range shifts every date and touches nothing else. **Clear dates** goes back to
 relative day numbers and keeps every day.
+
+**Changing the dates never deletes a day.** Shortening the range used to remove
+the days that fell past the new end, and their stops and travel legs with them. It
+asked first — but that is the wrong trade at any level of warning: dragging a date
+range is an ordinary, exploratory edit, and an hour of planning should not be one
+mis-drag and one reflexive OK away from gone. A 14-day trip re-dated to 6 days now
+keeps all 14 days, their stops, legs and notes, and they take their new dates from
+the new start.
+
+Days that fall past the end are **flagged in red instead**: a rose ring and a line
+on each day card saying why, red cells in the calendar, a banner at the top of the
+Itinerary, a note on this card naming the days and saying *nothing was deleted*,
+and a red **N days past the end** in the portal header — a link, from any tab, to
+the itinerary that needs fixing. Move their stops onto earlier days, delete the
+days you don't want, or drag the range back out; the flags clear themselves the
+moment the dates cover the days again. A **longer** range still builds the days it
+is missing, exactly as before — that half was never destructive.
 
 Also here: the trip's **currency** (the symbol on prices you type as a bare
 number, and on the dashboard's rough costs — nothing is converted), and two
@@ -377,7 +601,8 @@ outside all ask first if you have changed anything, and stay put if you say no.
 Verify the portal's logic (no database or network needed):
 
 ```bash
-npm run check:honeymoon    # distances, date maths, URL parsing, seed integrity
+npm run check:honeymoon    # distances, date maths, URL parsing, travel arcs,
+                           # overnight legs, ranking, seed integrity — 257 checks
 ```
 
 ---

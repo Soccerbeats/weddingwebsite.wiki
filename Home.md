@@ -7,15 +7,15 @@ with the screenshots.
 ## Setting it up
 
 - **[Installation](Installation)** — Portainer, plain Docker Compose, or running it locally.
-- **[Deployment](Deployment)** — Build, push, redeploy — and what to do when Portainer's button returns a 500.
-- **[The Demo Instance](The-Demo-Instance)** — The second stack with a fictional wedding in it, and how to fill it.
+- **[Deployment](Deployment)** — Pushing to main is the deploy — and what to do when Portainer's button returns a 500.
+- **[The Demo Instance](The-Demo-Instance)** — A fictional wedding anyone can poke at, on an instance that cannot be changed.
 
 ## Using the admin panel
 
 - **[Guests and RSVPs](Guests-and-RSVPs)** — The guest list, bulk editing, the mailing-list export, CSV format and the RSVP flow.
 - **[Registry](Registry)** — The honeymoon fund and the Target/Amazon product registry.
 - **[Finances](Finances)** — Budget lines, payers, contributors, receipts and the payment schedule.
-- **[Honeymoon Portal](Honeymoon-Portal)** — The private trip planner: map, itinerary, places, stays, excursions, guide.
+- **[Honeymoon Portal](Honeymoon-Portal)** — The private trip planner: map, itinerary, travel, places, stays, excursions, guide.
 - **[Content and Settings](Content-and-Settings)** — Nav cards, countdown modes, and the work-in-progress toggles.
 
 ## How it works

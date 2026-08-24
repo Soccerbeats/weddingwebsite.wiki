@@ -52,12 +52,21 @@
   - *Settings*: Page title, subtitle, description text, background color, payment method handles (Zelle/Venmo/Cash App/PayPal)
 - **Nav Cards**: Set background images for the home page navigation cards. Each card has a bundled grayscale default photo; use **Upload** to replace with a custom image or **Gallery** to pick from photos already on the site.
 - **Seating Chart**: Visual floor plan builder — add/resize room shape, place tables (round/rectangle/sweetheart), drag-drop guests from sidebar, party cohesion coloring
-- **Honeymoon Portal** (`/admin/honeymoon`, admin-only — no public page): Plan and visualise the honeymoon across five tabs — **Map** (auto-fitting Leaflet map), **Itinerary** (day-by-day builder), **Places** (the candidate library), **Guide** (region write-ups and Know Before You Go notes), and **Settings**. See *Honeymoon Portal* below
+- **Honeymoon Portal** (`/admin/honeymoon`, admin-only — no public page): Plan and visualise the honeymoon across ten tabs, each its own URL — **Dashboard** (the trip on one screen), **Map** (auto-fitting Leaflet map, with a split view that puts the itinerary and the places either side of it), **Itinerary** (day-by-day builder, plus a calendar view), **Travel** (flights, ferries, trains and drives, including ones that land the next day), **Places** (the candidate library), **Stays** (accommodation shortlist with its own map and drag-to-rank), **Excursions**, **To Do**, **Guide** (region write-ups and Know Before You Go notes) and **Settings**. See [Honeymoon Portal](Honeymoon-Portal)
 - **WIP Control**:
   - Per-page **WIP** toggle (shows "coming soon" to non-admins)
   - Per-page **Hidden** toggle (removes page from nav entirely)
   - **Basic Mode**: Pre-release mode showing only Home/About/Timeline/Photos; optional venue sub-toggle
-- **Admin Navigation**: Admin button visible in nav only when logged in (desktop + mobile)
+- **Admin Navigation**: Admin button visible in nav only when logged in (desktop + mobile) — or always, on a demo instance
+
+## Demo mode
+
+One environment variable (`DEMO_MODE=true`) turns any instance into a read-only
+showcase: no login, the admin panel open to everyone, a banner across the top of
+every page, and **every write answered but never stored** — so a visitor can
+change anything they like and a refresh brings the seeded data back. The flag is
+refused unless the database is actually the demo's, so a production instance
+cannot fall into it. Full write-up: [The demo instance](The-Demo-Instance).
 
 ---
 
