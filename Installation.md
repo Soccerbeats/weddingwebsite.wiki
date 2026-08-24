@@ -23,7 +23,7 @@ Three compose files, and it matters which:
 | File | What it is |
 |---|---|
 | `docker/docker-compose.prod.yml` | **Production.** Pulls the published image |
-| `docker/docker-compose.yml` | Development. Builds from source |
+| `docker/docker-compose.dev.yml` | Development. Builds from source |
 | `docker/docker-compose.demo.yml` | The read-only demo — see [The demo instance](The-Demo-Instance) |
 
 ## Portainer

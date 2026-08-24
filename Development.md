@@ -83,7 +83,7 @@ password, and a banner says so. Details in
   ever shows up as a 9-byte text file, git was cloned with
   `core.symlinks=false` — `git config core.symlinks true`, delete it, check it
   out again.)
-- **Docker lives in `docker/`** — `Dockerfile`, the three compose files and
+- **Docker lives in `docker/`** — `Dockerfile`, the three compose files (`.dev`, `.prod`, `.demo`) and
   `.env.example`. The build context stays the repository root, so builds are
   `-f docker/Dockerfile .`.
 - **Pushing to `main` is the deploy.** GitHub Actions builds and publishes the
