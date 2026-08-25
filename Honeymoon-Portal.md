@@ -666,59 +666,69 @@ Stops with no place behind them are still edited inline where they sit.
 
 ## Travel
 
-**Travel tab.** Every flight, boat, car, train and walk of the trip in one list, in
-trip order — each with the day it leaves on, its real date, its times, the day it
-lands, and whether the map can draw it yet. Booking travel is its own afternoon:
-you sit down with six confirmation emails, and doing that through the itinerary
-meant opening six day cards. Counts by mode sit at the top, so *"two flights and a
-boat"* is visible without reading the list. **Add a leg** from here too: pick the
-day it leaves, pick how you are travelling, press **+ Add leg**, and it appears on
-that day's card in the itinerary at the same moment.
+*A journey is a ticket. A leg is one hop of it. You enter the ticket.*
 
-**The legs are still on the itinerary, and still editable there.** This is a second
-*view* of the same rows, not a second store — one leg editor rendered over one
-record, so an edit in either place is the same edit.
+The tab used to be a flat list of legs, each asking which trip **day** it
+belonged to. That is backwards twice: a ticket is one booking with several legs
+— SAN → SEA → SIN → DPS is *one* flight to enter, not three things to file — and
+which day a leg falls on is arithmetic the confirmation email has already done.
 
-### Looking up where a leg goes
+**One card per journey.** Its route, the dates it spans, **door-to-door time and
+time actually moving**, its legs in the order you fly them, the layovers between
+them, and one booking reference covering the lot.
 
-Each end gets a **Find**, and the search goes out **with the leg's mode**: a
-flight's ends are looked up as airports, a boat's as ferry terminals, a train's as
-stations. That is what makes **DPS** resolve to Ngurah Rai International rather
-than — as Nominatim answers a bare three-letter code — a boundary in China.
-Several hits are offered with their type and coordinates, since the second result
-for an airport code is regularly a hotel by the runway.
+**Days are derived.** A leg carries the dates the ticket states; the day it is
+drawn on and how many days it spans are worked out from those and written in the
+same request, so a leg is never briefly filed in the wrong place. `day_id` and
+`arrive_day_offset` are still what the itinerary, the calendar file and the print
+sheet read — they are outputs now, not inputs.
 
-**Finding a place does not overwrite what you typed.** `DPS → SIN` is the right
-label for a leg; *"Ngurah Rai International Airport, Jalan Cucak Rowo, Tuban,
-Denpasar, Badung, Bali, Indonesia"* is not. The lookup sets the pin and leaves the
-text alone — the exception being a pasted link, which is nobody's idea of a label.
-Each end shows its coordinates once found, with a **clear** to forget them. Widening
-a search can find *less* (there is no such object as "Sanur ferry terminal" while
-"Sanur" resolves fine), so the geocoder retries the original query when the
-widened one comes back empty.
+**Nothing was migrated.** A leg with no journey is treated as a journey of one,
+so every leg entered before this reads correctly; *Add a connection* on such a
+leg is what turns it into a real journey.
 
-### A leg can land on another day
+### Three ways to enter a ticket
 
-Every leg has a **Lands** control — *same day*, *next day (+1)*, *two days later*,
-*three days later* — so a 23:40 departure arriving at 06:20 is expressible. Until
-this existed, an overnight flight had to be entered as landing hours *before* it
-took off.
+| Way | When |
+|---|---|
+| **Paste the flight numbers** — `SQ 27 2026-09-12` / `SQ 938 2026-09-14`, one per line | Fastest, and the reason the flight lookup exists. Every leg is looked up and filled in — times, terminals, aircraft, both time zones — and placed on the right day. Paced for the lookup's one-request-a-second free plan |
+| **Start a journey, add legs** | No flight numbers to hand, or a boat/car/train |
+| **Both** | Paste what you have, correct what is wrong |
 
-**It is an offset, not a date.** A leg hangs off a day, and the days renumber
-whenever one is inserted or dragged; "one day after this one" survives that, "the
-14th" does not.
+A new connection prefills from where the last leg landed, on the day it landed —
+which is the tedious half of entering a multi-leg ticket.
 
-**The day it lands says so, everywhere:**
+### What it tells you that you would otherwise work out yourself
 
-- the departure day carries a **+1 day** badge and a line spelling it out —
-  *"Leaves day 1 at 11:40 PM (Sat, Sep 12), lands day 2 at 6:20 AM (Sun, Sep 13)"*
-- the arrival day, which would otherwise look like a free morning, gets
-  *"Arrives 6:20 AM at DPS — the flight that left on day 1 at 11:40 PM"*
-- the calendar marks the departure cell **+1d** and shows a ↓ arrival line on the
-  day it lands
-- the print sheet prints both, the map's leg popup says how many days it takes,
-  and the `.ics` export writes `DTEND` on the arrival *date*, so an overnight
-  flight imports as one event across midnight
+- **Layovers**, computed across time zones: how long you have, where, and whether
+  it is **tight** (under 75 minutes, which is not enough with bags),
+  **impossible** (the connection leaves before you land), or **not a connection
+  at all** (you land at one airport and leave from another — that is a transfer).
+- **Door to door** versus **time moving**, so a 26-hour journey that is 21 hours
+  of flying reads differently from one that is 15 hours of flying and two long
+  waits.
+- **"That's 21:00 back home"** beside a landing time whenever the leg crosses
+  zones. Times are stored as the local clock at each end — what the ticket says —
+  and a 23:59 departure landing 06:30 two dates later is 15 h 31 m, not a
+  negative number.
+- **A date with no day**, with both ways out offered inline: add days up to it, or
+  file the leg on a day the trip does have. A leg whose date disagrees with the
+  day it sits on is flagged rather than silently corrected.
+
+### One level, not three
+
+The old leg panel had a **Booking details** collapse which itself contained a
+**+ Booking details** button opening a second panel. Now:
+
+- **On the leg**: where, when, which flight, which terminal, which zone, which
+  seats.
+- **On the journey**: the reference, what it cost, what is paid, the cancellation
+  date, the contact — once, because a ticket has one of each however many legs it
+  has.
+
+The itinerary's own leg card uses the same leg editor, so noticing a wrong time
+while reading a day does not mean changing tabs — but the ticket is not repeated
+there, because it belongs to the journey.
 
 ## Places
 
