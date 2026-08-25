@@ -37,7 +37,15 @@
 | `honeymoon_days` / `honeymoon_stops` / `honeymoon_travel` | Itinerary: numbered days, ordered stops, travel legs |
 | `honeymoon_notes` | Know Before You Go cards (money, water, transport, culture) |
 | `honeymoon_todos` | The trip checklist — visas, jabs, insurance |
-| `honeymoon_categories` | Your own place categories, with their map colours |
+| `honeymoon_categories` | Your own place categories, with their map colours and icons |
+| `honeymoon_bookings` | The paperwork behind "booked": confirmation, cost vs paid, deposit and cancellation dates, party size — one table for stays, excursions, flights and dinner tables |
+| `honeymoon_documents` | Passports, visas, insurance, tickets (files in the photos volume) |
+| `honeymoon_comments` | Short notes on a place, from one of you to the other |
+| `honeymoon_shares` | Read-only link tokens — revocable, expiring, and what the calendar feed authenticates with |
+| `honeymoon_views` | Named filter sets ("Ubud eats") |
+| `honeymoon_archives` | A whole trip frozen as JSON, for snapshots and for outliving the honeymoon |
+| `honeymoon_routes` / `honeymoon_weather` / `honeymoon_rates` | Fetch caches: OSRM driving times and geometry, Open-Meteo forecasts and normals, exchange rates |
+| `honeymoon_price_checks` | Price history for a shortlisted stay, recorded by the bookmarklet |
 
 Three columns on those honeymoon tables are worth knowing about, because each one
 encodes a decision:
@@ -45,6 +53,20 @@ encodes a decision:
 - **`honeymoon_places.rank`** — where a stay sits in the shortlist's own ranking
   (1 is the favourite, `NULL` unranked). Deliberately *not* `sort_order`: that one
   orders the whole place library, and ranking hotels must not reshuffle it.
+- **`honeymoon_places.cost` / `cost_per`** — a real number and what it is per
+  (night / person / total), beside the free-text `price_note` it does not
+  replace. Only a number can be added up, and nights × rate is what makes the
+  trip total arithmetic rather than a guess.
+- **`honeymoon_places.ratings`** — a rating *per person* (`{"Austin":"yes"}`)
+  alongside the shared `rating`, so a disagreement is visible instead of being
+  decided by whoever tapped last.
+- **`honeymoon_stops.duration_minutes`** — optional, and what turns a list of
+  stops into a day that can be checked against the clock.
+- **`honeymoon_travel.depart_tz` / `arrive_tz`** — IANA zones. Times are stored
+  as the local clock at each end, which is what the ticket says; without the
+  zones a westbound flight reads as taking minus twenty minutes.
+- **`honeymoon_regions.boundary`** — a drawn polygon, which is what lets "assign
+  regions by location" be exact rather than nearest-centre.
 - **`honeymoon_travel.arrive_day_offset`** — how many days after departure a leg
   lands (0 same day, 1 a red-eye). Relative to the leg's own day rather than an
   absolute date, so inserting or reordering days can't strand an arrival on the

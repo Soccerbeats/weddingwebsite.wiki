@@ -7,11 +7,17 @@ is no guest-facing route and no WIP toggle, so nothing here is ever visible on t
 wedding site.
 
 **Loading the Bali guide.** The portal ships with the guide already extracted
-into seed data — 7 regions, 224 places and 12 practical notes. Load it once:
+into seed data — 7 regions, 231 places and 14 practical notes. Load it from the
+**Places** tab's empty state (*Load the Bali guide*), which is one request and
+about a second, or from a shell:
 
 ```bash
 DATABASE_URL=... npm run seed:honeymoon
 ```
+
+The button and the script write the same rows the same way; the button exists
+because the empty state used to tell you to run npm, which is not something you
+can do from a phone.
 
 Coordinates were geocoded ahead of time and committed to
 `src/lib/honeymoonCoords.ts`, so this runs in seconds and needs no internet.
@@ -45,6 +51,210 @@ tab bar stay put. Tabs that would read badly as one very wide column lay
 themselves out in responsive columns instead — Itinerary shows days two or three
 abreast, Guide does the same for regions and notes, and Settings puts its cards
 side by side rather than stretching a text input across the screen.
+
+## Today, and the trip itself
+
+Everything above this line is for *planning*. The **Today** tab is for the trip:
+one screen, read-only, thumb-sized targets, and no controls you would not use
+standing up holding a coffee.
+
+It shows what today is: the flight that lands, where you are sleeping and which
+night of it, the day's stops in order with their windows, the next one flagged as
+you pass it, a **Navigate** button per stop that opens the native maps app, and
+the booking reference, hotel phone and dress code where they belong. Arrows step
+to any other day (`[` and `]` do the same); *Back to today* returns. Before the
+trip it counts down and shows day one; after it, the last planned day.
+
+**It works with no signal.** Opening the tab registers a service worker that
+caches the portal's own pages, its data payload and Next's static chunks —
+network-first, so it is never stale while you have signal, and the last good copy
+when you do not. It is deliberately narrow: the guest-facing site never registers
+it, and writes are never cached or replayed. Turn the live lookups off (the
+Itinerary's own toggle) if you are on a metered connection.
+
+**Night mode** is a toggle on the header, remembered per browser, scoped so it
+cannot leak into the rest of the site. You read this screen at 05:30 on the
+morning of a flight.
+
+**The emergency card** is one tap down: the local emergency numbers for the
+country of today's base as tap-to-call buttons, then whatever you have filled in
+under Settings for insurance, embassy, medical, contacts and money. The numbers
+are a static table — the one time you need this is the one time there is no
+signal to look it up — and an unknown country falls back to 112 while saying that
+is what it is doing.
+
+### A read-only link for the other half of the couple
+
+Settings → *Share it with someone* makes a link at `/honeymoon/<token>`. No
+login, no admin API, no writes. Three scopes:
+
+| Scope | Shows |
+|---|---|
+| Today only | One day, no arrows |
+| Whole itinerary | Every day, with arrows |
+| Itinerary + guide | Adds the guide notes |
+
+The shortlists, budget, checklist and place library are never included, and the
+place list is trimmed to what the visible days actually reference. Links are
+named, revocable (a leaked link stays dead), can expire, and record when they
+were last opened. The token is 192 bits from `crypto.randomBytes` and is never
+accepted from a caller — unknown, revoked and expired all answer with the same
+404, because which one it was is not a stranger's business.
+
+The same token authenticates the **calendar feed** (below), so revoking a link
+turns its calendar off too.
+
+## Bookings, budget and money
+
+`status: booked` used to record *that* something was booked and nothing else. The
+**booking panel** is the rest: confirmation number, who it was booked with,
+check-in and check-out, cost and how much of it is paid, the deposit date, the
+date free cancellation ends, contact, booking page and notes. It is the same
+panel wherever a booking can hang — a stay, an excursion, a flight, a dinner
+reservation on a stop — and it creates its row lazily, so a shortlist of forty
+hotels does not carry forty empty bookings.
+
+**The trip total is arithmetic now.** A place has a real `cost` with a *per*
+(night / person / total) beside the free-text price note it does not replace. A
+stay priced per night is multiplied by the nights it is actually the base for; a
+per-person price is doubled (stated, not hidden); travel legs and bookings count;
+and a booking's cost *replaces* the place's estimate rather than doubling it. The
+dashboard shows it against the **budget** on Settings, broken down by stays /
+travel / excursions / everything else, with what is paid, what is outstanding and
+the per-person figure. Places priced only in words are counted as unpriced and
+said so — with the old sense-of-scale reading kept underneath for exactly those.
+
+**Currencies add up.** Settings holds a rate per pair, fetched keyless or typed
+by hand, and **a rate you typed is never overwritten by a fetch** — if you agreed
+15,800 with the hotel, that is the number the budget should use. An amount in a
+currency with no rate is counted at face value and flagged rather than silently
+dropped or silently guessed.
+
+Three dashboard cards fall out of this: **Before these dates** (cancellation and
+deposit deadlines, red inside a week), **Nights not booked** (days whose base is
+only shortlisted or missing, shown only within two months of departure) and
+**Itinerary completeness** (one number over four things: somewhere to sleep, two
+things to do, a travel leg wherever the base changes, and the base actually
+booked).
+
+## What the trip knows
+
+Four outbound services, three of which need no key, all cached in Postgres, and
+none of which is allowed to matter — every value starts null and every view
+renders exactly as it did before while it is missing.
+
+| What | Where from | Cached |
+|---|---|---|
+| Driving times and road geometry | OSRM (public demo server, or `OSRM_URL`) | 30 days per coordinate pair |
+| Weather | Open-Meteo forecast inside 16 days; a decade of archive averaged beyond it | 6 hours / 1 year |
+| Exchange rates | open.er-api.com | 24 hours, unless the rate is yours |
+| Flight schedules | AeroDataBox via RapidAPI — **needs `FLIGHT_API_KEY`** | per lookup |
+
+Sunrise and sunset are computed rather than fetched (NOAA's solar position
+algorithm — no key, no network, accurate to about a minute), and a stop planned
+after sunset gets a 🌙 badge.
+
+**Opening hours** come free with the map search: OSM's `opening_hours`, phone and
+website ride along on a lookup that was happening anyway, and a stop scheduled
+when its place is shut is flagged. The parser deliberately answers *unknown* for
+the syntax it does not cover — public holidays, month ranges, sunset offsets —
+rather than guessing, because a confident wrong "closed" sends you somewhere else
+on a day the place was open.
+
+**The day as a timeline.** Stops take an optional duration, and the day card
+works out when you actually arrive everywhere from the start time, the durations
+and the driving. It flags the two failures worth knowing before you are standing
+in the road: a stop you cannot reach at the time set (with the honest arrival and
+how many minutes late) and two stops that overlap. More than three hours of
+driving on one day says so. Without road times it falls back to a straight line
+at 32 km/h and labels it an estimate.
+
+**Time zones on legs.** Times are stored as the local clock at each end — what
+the ticket says — so without zones a westbound flight reads as taking minus
+twenty minutes. A leg's collapsed *Booking details* panel holds the flight
+number, both zones (with the pin's own guess one click away), terminals,
+aircraft, who booked it and what it cost, and says how long it really takes.
+*Fill in from schedule* does all of that from the flight number when
+`FLIGHT_API_KEY` is set; without one the button explains that rather than
+failing.
+
+**Airport transfers** are one button on the Travel tab: the flight landing that
+day becomes the origin (text and pin), the day's stay becomes the destination,
+and it departs half an hour after the flight lands.
+
+## Checks and lists
+
+The Itinerary leads with two read-outs.
+
+**Worth a look** collects everything wrong with the plan: a place scheduled twice
+on one day, two things set for the same time, a night with nowhere to sleep, two
+stays booked over the same nights, a move between stays with no travel leg, a
+booking whose dates disagree with the days it covers, a stop 60 km from that day's
+base, a to-do that is overdue or due after you have left. Expensive mistakes
+first.
+
+**Where you sleep** is the trip as stays rather than as days — *Days 3–6,
+Amankila, 3 nights, AMK-9931*. That is the sentence a confirmation email gets
+checked against, and it flags a booking whose dates do not match the nights.
+Check-out is the morning *after* the last night, which is the off-by-one that
+makes a right booking look wrong.
+
+**Due dates do something.** The To Do tab has late / today / this week badges, a
+*Next seven days* strip, a sort-by-date toggle that keeps undated items at the
+bottom, and a *Due this week* card on the dashboard. A second list on the same tab
+is the **packing list**, with who packs each thing and suggestions worked out from
+the trip itself — beach days want reef-safe sunscreen, temples want covered
+shoulders, an overnight flight wants an eye mask. Each suggestion says why, and
+becomes an ordinary row you can edit or delete.
+
+## Exports, snapshots and after the trip
+
+**A calendar you can subscribe to.** A downloaded `.ics` goes stale the day after
+you export it; `/api/honeymoon/feed?token=…` is the same calendar at a URL, which
+iOS, Android and Google Calendar all poll. Settings offers the URL and a `webcal:`
+link. It uses a share token, so it is revoked the same way.
+
+The `.ics` itself carries `TZID` on every timed event (so a 14:05 flight means
+14:05 *there*), `GEO` plus Apple's structured location (which turns an entry into
+a directions button), a `URL` to the booking, the real duration instead of a
+one-hour guess, and an alarm — thirty minutes before a stop, two hours before
+travel. `?days=3,4,5` exports a subset; `?alarm=0` turns reminders off.
+
+**Print options**: pick the days, include or drop the confirmations, the
+emergency details and the guide notes, and choose an A5 booklet that folds into a
+passport.
+
+**Snapshots** (Settings) freeze the whole trip as JSON. `honeymoon_trip` is a
+singleton and threading a trip id through eleven tables to plan two trips at once
+is not the trade this portal wants; a snapshot answers what the singleton cannot —
+keep the honeymoon after you have flown home, and start the next trip from a copy.
+Restoring replaces what is live in one transaction, and snapshots the current
+state first under its own name, so even that is undoable.
+
+**Documents** — passports, visas, insurance, e-tickets, images or PDFs up to
+25 MB — are cached by the offline snapshot so they open at a border with no
+signal. They are served from the photos volume like every other upload, so their
+URLs are unlisted rather than secret; the upload route deliberately never writes
+them into `photos.json`, so nothing here can appear in the public wedding
+gallery.
+
+**Post-trip mode.** Set the trip's phase to *After* on Settings and every stop
+gains *did it* / *skipped*, a star, and a line about what it was actually like.
+The phase is yours to set rather than worked out from the dates — a trip is not
+over because a date passed.
+
+## Keyboard shortcuts
+
+| Key | Does |
+|---|---|
+| `⌘K` or `/` | Find anything — places, notes, to-dos, days, flights, confirmations |
+| `⌘Z` | Undo the last delete (ten deep) |
+| `g` then `d t m i v p s e c u g` | Jump to a tab |
+| `n` | New place |
+| `[` `]` | Previous / next day on Today |
+| `?` | The list of these |
+
+Bare keys are ignored while you are typing in a field.
 
 ## Dashboard
 
