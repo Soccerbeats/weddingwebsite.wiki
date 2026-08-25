@@ -34,7 +34,76 @@ So the deploy loop is:
 
 1. Commit with a stamped `CHANGELOG.md` entry, push to `main`.
 2. Wait for the run to go green — the image is published.
-3. **Pull and redeploy** in Portainer (or the manual compose command below).
+3. **Nothing.** Both running instances pull it themselves within about five
+   minutes. See *How the image reaches the servers* below.
+
+## How the image reaches the servers
+
+Publishing an image and deploying it are separate problems, and this project
+solves the second by **pulling, not pushing** — nothing on either server has to
+be reachable from CI, and no credential for either machine sits in a public
+repository.
+
+Each host runs a systemd timer that compares the digest of
+`ghcr.io/soccerbeats/weddingwebsite:latest` against the image its container is
+actually running, and redeploys **only when they differ**:
+
+| Host | Unit | Scope |
+|---|---|---|
+| docker-server (production) | `prod-autoupdate.timer` | `--no-deps web` — the database is never recreated because an app image moved. Curls the site afterwards and logs the status code |
+| ovh-docker (the public demo) | `demo-autoupdate.timer` | The whole stack, so the one-shot seeder re-runs and the demo gains data for whatever shipped |
+
+Both live in [`ops/`](https://github.com/Soccerbeats/weddingwebsite/tree/main/ops)
+with install steps. Two details make them safe to leave running:
+
+- **Only-when-changed is load-bearing.** A blind `compose up -d` every five
+  minutes would re-run the demo's seed service continuously — three dozen
+  photographs re-fetched each time, and a window where a visitor sees an empty
+  site.
+- **Comparing the running container against the freshly pulled image**, rather
+  than remembering what was last deployed, means an instance left behind by a
+  half-finished update is noticed on the next tick instead of at the next release.
+
+Compose does the recreate, never `docker run` — see the 500 section below for why
+that matters.
+
+### The Portainer webhook, and why it is not used
+
+CI has a `redeploy` job that POSTs a stack's redeploy webhook when
+`PORTAINER_PROD_WEBHOOK` is set. **It is not set**, and the job says so on every
+run rather than going green having done nothing.
+
+The reason is worth recording, because it looks like a Portainer limitation and
+is not one. Two webhook tokens generated in the UI for the production stack were
+both **absent from Portainer's own database** afterwards — stack 146 reads
+`"Webhook":""` and `"AutoUpdate":null` — and the endpoint answers a real token and
+a made-up UUID identically:
+
+```
+404 {"message":"Unable to find the stack by webhook ID"}
+```
+
+But **two other stacks on the same Portainer do have persisted webhooks**, and
+both are the same kind of stack (`Type=2`, no Git config). So webhooks work here;
+they just would not save on this one. The most likely explanation is that the
+toggle persists when set while *creating* a stack and is dropped when set on an
+existing one — both working examples are long-standing stacks, both failed
+attempts were on an existing one.
+
+Before trusting any webhook URL, check it actually persisted (Portainer runs in
+Proxmox LXC 210; docker-server only runs the agent):
+
+```bash
+ssh root@10.0.0.100 'pct exec 210 -- grep -a -o "THE-UUID" \
+  /var/lib/docker/volumes/portainer_data/_data/portainer.db'
+```
+
+Silence means Portainer did not save it. Setting the secret to a dead URL would
+fail the job on every merge, so leave it unset until the grep prints the UUID.
+
+A separate constraint: **the OVH demo box can never have one.** It is a Portainer
+*edge* environment, and edge stacks have no per-stack webhook at all — the option
+is genuinely absent, not hidden.
 
 Building by hand is still possible and is occasionally the fastest way to test a
 Dockerfile change, but it is no longer how anything gets deployed:

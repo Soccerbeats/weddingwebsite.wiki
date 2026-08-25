@@ -28,5 +28,10 @@ with the screenshots.
 
 ---
 
+**License:** free for personal use under the
+[PolyForm Noncommercial License 1.0.0](https://github.com/Soccerbeats/weddingwebsite/blob/main/LICENSE.md)
+— run it for your own wedding, change it, self-host it, no permission needed.
+Commercial use needs a separate license; open an issue and let's talk.
+
 Pages are written newest-convention-first: if a page and the code disagree, the
 code is right and the page is a bug — please fix it.

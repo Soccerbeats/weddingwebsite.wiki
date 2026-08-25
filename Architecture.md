@@ -52,6 +52,11 @@ encodes a decision:
 - **`honeymoon_travel.from_lat/lng` + `to_lat/lng`** — nullable, because a leg is
   useful as "DPS → SIN, 14:05" long before anyone pins it. The map simply doesn't
   draw the legs it cannot place.
+- **`honeymoon_places.archived`** — removed from the shortlist without being
+  destroyed. Hidden from the stays list, both maps, the dashboard count and the
+  itinerary's Base picker; reachable only through the Removed bucket, which can
+  restore it or delete it for good. A place you ruled out is still worth keeping:
+  *"why did we say no to that one?"* comes back a fortnight later.
 
 ## Auth
 

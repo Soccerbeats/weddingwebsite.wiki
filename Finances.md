@@ -2,7 +2,14 @@
 
 *Budget lines, payers, contributors, receipts and the payment schedule.*
 
-**Admin → Finances.** Five tabs. Every field edits in place — type, then click away or press Enter; `Esc` cancels. Nothing needs a Save button, and totals recalculate as soon as an edit lands.
+**Admin → Finances.** Six tabs. Every field edits in place — type, then click away or press Enter; `Esc` cancels the edit. Nothing needs a Save button, and totals recalculate as soon as an edit lands.
+
+Two things about editing money worth knowing, both since v0.9.34:
+
+- **A money cell shows the formatted value until you click into it** — `$6,800.00`, symbol against the digits, thousands separated — and swaps to the bare number on focus, with the text selected, because the common edit is replacing a number rather than appending to it. Before that the `$` floated at the far left of the cell while the digits sat right-aligned at the far right, which read as two unrelated things.
+- **`Esc` genuinely cancels.** It used to reset the draft and then blur, and because that reset is asynchronous the blur's commit still saw the abandoned text and *saved* it — typing 999 into a $7,250 line and pressing Escape left the line at $999. It now flags the abandon synchronously, so nothing is written.
+
+**The tab uses the full width of the window.** It was capped at 1024px and centred, which threw away 320px of a 1600px screen on the very tabs whose columns were clipping for want of it — an unpaid four-figure line rendered as `$10,120.0` with `NOT PAID` printed across it. Tables now get the room; **Overview and Settings switch to two columns above 1280px** rather than stretching, because full width is right for a table and wrong for prose and for forms.
 
 On first run the suite imports the original *Heav & Aust Wedding Spreadsheet — Budget* tab: 3 sections (*Venue Cost*, *Staff And Extras*, *Other*), 27 line items, 2 payers, 14 purchases and 4 contributors. The two venue payments and Rob's $5,000 are attached to the **Venue Cost section**, not the Venue line, because that is how the bill is actually paid. It only seeds when the tables are empty, so it never duplicates or overwrites later edits. Two things it can't bring over: the **paid** flags (the spreadsheet stored those as bold text, which CSV export drops — tick them yourself), and the sheet's own $680 rounding gap (see *Gift Money* below).
 

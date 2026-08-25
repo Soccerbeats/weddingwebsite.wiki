@@ -86,8 +86,13 @@ password, and a banner says so. Details in
 - **Docker lives in `docker/`** — `Dockerfile`, the three compose files (`.dev`, `.prod`, `.demo`) and
   `.env.example`. The build context stays the repository root, so builds are
   `-f docker/Dockerfile .`.
-- **Pushing to `main` is the deploy.** GitHub Actions builds and publishes the
-  image; nothing is built on a laptop. See [Deployment](Deployment).
+- **Pushing to `main` is the deploy**, and it reaches the running servers on its
+  own: GitHub Actions publishes the image and each host's timer pulls it within
+  about five minutes. Nothing is built on a laptop. See [Deployment](Deployment).
+- **`ops/` holds the host-side pieces** — the two auto-updaters and the
+  `DOCKER-USER` port rules — with the reasoning that made each necessary. Nothing
+  in there is used by the application or the Docker build; it is version-controlled
+  so it is reviewable, because each one started as a file on exactly one box.
 
 ---
 

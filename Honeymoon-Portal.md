@@ -221,6 +221,31 @@ those into one or the other threw away the distinction you were trying to record
 Excursions, the map's bulk **Rating** menu and Places' all offer the same three,
 since a rating you can set on one tab but not filter on another is a trap.
 
+**Which area it is in.** Every card carries an area dropdown — Ubud, Seminyak,
+Canggu, whatever you have — sitting with the address and the map pin, because it
+answers the same question. It is the **same set of regions the rest of the portal
+uses**, not a field of its own: an area picked here shows up in the map's region
+filter, and one created here gets its own write-up on the Guide tab. **＋ Custom…**
+makes a new area without leaving the card, reusing an existing one on a name match
+rather than creating a near-duplicate; **✎ Edit / remove…** renames or deletes,
+saying how many places each area holds first. Renaming keeps everything filed
+where it is; deleting keeps the places and clears their area. Editing it inline is
+the point — tagging six hotels should not mean six trips through the place editor.
+
+**Filtering by area.** A dropdown beside the sort narrows the shortlist to one
+area. It lists only the areas that actually hold a stay, each with its count:
+offering every region you have ever created when six of them have a hotel in makes
+the control useless, and an option that can only return nothing is a trap. It
+**composes with the rating pills**, so *"the ones I am interested in, in Ubud"* is
+a question you can ask, and **No area set** appears when some stays are untagged,
+so the ones needing an area are one click away. The control hides itself when
+there is only one area to choose between.
+
+The **map deliberately does not follow that filter** — the same rule the rating
+filters have always had. Filtering narrows the list; the map answers "where are
+these, relative to each other", which a map that empties out when you pick an area
+cannot.
+
 **Sorting**, remembered per browser: **Recently added** (the default), **Price:
 low first**, **Name: A → Z**, **Status: booked first**, and **My ranking**. It
 composes with the rating filters rather than replacing them. Newest-first is the
@@ -284,6 +309,35 @@ ranked stay and a tail of nulls that sorts arbitrarily. And the ranking view
 **ignores the rating filters and says so**, because ranking inside a filtered
 subset would renumber those rows 1..n and leave the hidden ones holding stale
 numbers. **Clear ranking** puts everything back to unranked.
+
+### Removing a stay without deleting it
+
+A stay's **⋯** menu offers **Remove from the shortlist**. It leaves the list,
+disappears from **both** maps, and turns up in a **🗑 Removed** bucket beside the
+rating pills; **Put back on the shortlist** returns it. You ruled a hotel out for a
+reason, and *"why did we say no to that one?"* comes back a fortnight later.
+
+**Deleting is not offered on a live stay at all.** It exists only inside the
+Removed bucket, as **Delete for good** — one deliberate step further on, rather
+than sitting next to *Edit details* waiting to be misclicked. That delete is a
+real delete, and the portal's ten-second **Undo** covers it like any other.
+
+Three details worth knowing:
+
+- **The bucket is a separate list, not a filter over the shortlist.** `All` means
+  all the ones still in the running, so every pill's count drops when you remove
+  one.
+- **The pill only appears once something is in it.** A bucket that is always empty
+  is a button that does nothing.
+- **There is no "show removed" toggle on the map.** The map exists to help you
+  decide; an option to put the rejects back on it works against that. The one
+  exception is the day view, which still draws a removed place you actually
+  *scheduled* — exactly as it already does for an unconfirmed pin.
+
+The dashboard's stays count and the itinerary's **Base** picker skip removed stays
+too: a headline number that counts hotels you rejected is a wrong number, and a
+hotel you have ruled out is not a candidate to sleep in. A day whose base is
+already a removed stay keeps it listed, or the day would silently lose its base.
 
 ### Where a stay's location comes from
 
