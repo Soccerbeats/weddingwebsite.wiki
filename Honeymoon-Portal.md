@@ -171,12 +171,23 @@ at 32 km/h and labels it an estimate.
 
 **Time zones on legs.** Times are stored as the local clock at each end — what
 the ticket says — so without zones a westbound flight reads as taking minus
-twenty minutes. A leg's collapsed *Booking details* panel holds the flight
-number, both zones (with the pin's own guess one click away), terminals,
-aircraft, who booked it and what it cost, and says how long it really takes.
-*Fill in from schedule* does all of that from the flight number when
-`FLIGHT_API_KEY` is set; without one the button explains that rather than
-failing.
+twenty minutes. A leg holds the flight number, both zones (with the pin's own
+guess one click away), terminals, aircraft and seats; the price and the reference
+live on its **journey** (see [Travel](#travel)).
+
+**Flight lookup** (`FLIGHT_API_KEY`, AeroDataBox via RapidAPI) fills a leg in from
+its number. Three behaviours worth knowing, all of them things the first version
+got wrong:
+
+| It says | What happened |
+|---|---|
+| Fields filled, no message | The flight was found on that date |
+| *"…does not operate on that date — filled in from its 2026-08-18 schedule"* | The date has no service, so it fell back to that number's most recent actual operation. Same times, terminals, aircraft and zones, which for a flight months out is what you want — but it is stated, not implied |
+| *"Flight lookup needs an API key"* | `FLIGHT_API_KEY` is unset **or is not reaching the container** — see [Installation](Installation) for that trap |
+
+The free plan allows **one request a second**, which the lookup's own two-step
+(try the date, then try the number) can trip on its own; a rate-limited response
+is waited out once rather than reported, so one press gives one answer.
 
 **Airport transfers** are one button on the Travel tab: the flight landing that
 day becomes the origin (text and pin), the day's stay becomes the destination,
@@ -796,6 +807,32 @@ on the place. Anything you already typed wins; it only fills blanks.
 
 **+ Add place** sits on the Map tab as well as the Places tab, so a place can be
 added without leaving the map.
+
+### Which geocoder answers, and when it will not
+
+Search goes to **Nominatim** first — its results are better here, and `extratags`
+brings back opening hours, a phone and a website with the pin — with **Photon**
+(komoot, the same OpenStreetMap data, keyless) behind it.
+
+The fallback exists because Nominatim's usage policy is enforced: it answers
+`403 Access denied` to a caller whose User-Agent does not identify the
+application *and* offer a way to reach whoever runs it, and it does the same to an
+IP it considers heavy. That is exactly what happened to the deployed instance,
+and it presented as *"lookup failed"* on the server while the same search worked
+from a laptop. Two things follow:
+
+- Set **`GEOCODER_USER_AGENT`** on the stack to something with your email in it.
+  That is the difference between being occasionally rate-limited and being
+  blocked, and it gets the better geocoder back as primary.
+- **Fallback hits are labelled "fuzzy match, check it"**, and a single fallback
+  result is never auto-applied unless its name actually contains what you typed.
+  Photon matches loosely: asked for `YBR airport` it offers *YBL* in British
+  Columbia and a *Don José* in Argentina — both genuinely aerodromes, both wrong.
+  Ranking puts the mode's kind first and uses a typed code only to break ties, so
+  a "Delhi Public School (DPS)" cannot outrank Ngurah Rai.
+
+A pasted Google Maps link, or right-clicking the pin there and copying the
+`lat, lng`, bypasses both services and is always exact.
 
 As soon as there is a coordinate, a **map appears inside the Location card**
 showing exactly where the pin landed — so "Looks right" is a judgement you can

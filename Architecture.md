@@ -35,6 +35,7 @@
 | `honeymoon_regions` | Areas (Canggu, Ubud, Singapore…) with the guide's write-up |
 | `honeymoon_places` | The candidate library — coordinates, category, status, links |
 | `honeymoon_days` / `honeymoon_stops` / `honeymoon_travel` | Itinerary: numbered days, ordered stops, travel legs |
+| `honeymoon_journeys` | One ticket, however many legs. A leg with `journey_id IS NULL` is a journey of one, which is why this needed no migration |
 | `honeymoon_notes` | Know Before You Go cards (money, water, transport, culture) |
 | `honeymoon_todos` | The trip checklist — visas, jabs, insurance |
 | `honeymoon_categories` | Your own place categories, with their map colours and icons |
@@ -65,6 +66,12 @@ encodes a decision:
 - **`honeymoon_travel.depart_tz` / `arrive_tz`** — IANA zones. Times are stored
   as the local clock at each end, which is what the ticket says; without the
   zones a westbound flight reads as taking minus twenty minutes.
+- **`honeymoon_travel.depart_date` / `arrive_date` are the input;
+  `day_id` and `arrive_day_offset` are the output.** A leg's day is *derived* from
+  its dates by `placementFor()` and written in the same request, so it is never
+  briefly filed on the wrong day. Everything that draws the trip — itinerary,
+  calendar file, print sheet, map — still reads `day_id`/`arrive_day_offset`, so
+  they stay; they are just no longer chosen by hand.
 - **`honeymoon_regions.boundary`** — a drawn polygon, which is what lets "assign
   regions by location" be exact rather than nearest-centre.
 - **`honeymoon_travel.arrive_day_offset`** — how many days after departure a leg

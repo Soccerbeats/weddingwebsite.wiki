@@ -46,6 +46,20 @@ services:
       - DATABASE_URL=${DATABASE_URL}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD}
       - NODE_ENV=production
+      # Optional, and all `:-` so an unset one is an empty string rather than a
+      # compose warning. A variable NOT listed here never reaches the container,
+      # however carefully it is set on the stack — see the note under the table.
+      - JWT_SECRET=${JWT_SECRET:-}
+      - FLIGHT_API_KEY=${FLIGHT_API_KEY:-}
+      - FLIGHT_API_HOST=${FLIGHT_API_HOST:-}
+      - GEOCODER_USER_AGENT=${GEOCODER_USER_AGENT:-}
+      - NOMINATIM_URL=${NOMINATIM_URL:-}
+      - OSRM_URL=${OSRM_URL:-}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      - NOTIFICATION_EMAIL=${NOTIFICATION_EMAIL:-}
     volumes:
       - photos_data:/app/public/photos
       - config_data:/app/public/config
@@ -78,6 +92,26 @@ volumes:
 | `POSTGRES_PASSWORD` | `yourDbPassword!` | Database password |
 | `POSTGRES_DB` | `wedding_db` | Database name |
 | `DATABASE_URL` | `postgresql://wedding_user:yourDbPassword!@db:5432/wedding_db` | Must match the three values above |
+
+Those five are all it needs. The rest are optional, and every feature that uses
+one says so in the UI when it is missing:
+
+| Variable | Example value | Turns on |
+|---|---|---|
+| `JWT_SECRET` | a long random string | Signs the admin cookie independently of the password, so rotating one does not invalidate the other |
+| `FLIGHT_API_KEY` | a RapidAPI key | *Fill in from schedule* on a travel leg. Subscribe to **AeroDataBox**; its free plan allows one request a second |
+| `GEOCODER_USER_AGENT` | `WeddingWebsite/1.0 (you@example.com)` | Identifies you to OpenStreetMap's geocoder, which answers `403 Access denied` to callers it cannot contact. **Worth setting** — without it map search on the server can fail while working on your laptop |
+| `NOMINATIM_URL` / `OSRM_URL` | `https://nominatim.example.com/search` | Your own geocoder / routing server instead of the public ones |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `NOTIFICATION_EMAIL` | your mail provider's | An email when an RSVP arrives |
+
+> **The trap worth knowing (fixed in v0.9.51):** a variable set on the stack only
+> reaches the app if the compose file *also* lists it under `environment:`. Before
+> v0.9.51 the published compose passed only `DATABASE_URL`, `ADMIN_PASSWORD` and
+> `NODE_ENV`, so a `FLIGHT_API_KEY` set correctly on the stack never arrived and
+> the feature reported itself unconfigured — and the documented SMTP settings
+> could never have worked at all. If you are updating an older stack, re-paste the
+> compose above. To check what a running container actually has:
+> `docker exec wedding-web-prod printenv FLIGHT_API_KEY`.
 
 **3. Deploy the stack** — Portainer pulls the image and starts both containers. The database schema initialises automatically on first boot.
 
