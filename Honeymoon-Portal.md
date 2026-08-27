@@ -418,8 +418,18 @@ at the page still frames instantly.
 **Lasso select.** Hit **◯ Lasso** and drag to draw a freehand loop around any pins
 you want; everything inside is selected and gets a dark ring. The loop stays drawn
 until you start another. A menu opens **under the Lasso button** offering the same
-verbs as the Places tab — set status, mark reviewed, delete, clear — and those
-verbs only appear when the loop actually caught something.
+verbs as the Places tab — set status, mark reviewed *or unconfirmed*, delete,
+clear — and those verbs only appear when the loop actually caught something.
+
+**The review button goes both ways.** Lasso an area whose pins are all confirmed
+and it reads **Mark unconfirmed**; lasso anything with an unconfirmed pin in it
+and it reads **Mark reviewed**. One button, and the selection decides the
+direction, so it always says what it is about to do — mixed selections confirm,
+because that is the direction you are nearly always heading, and one unconfirmed
+pin among forty confirmed ones still means "confirm the lot". Un-confirming
+switches **⚠ Unconfirmed** on for you: the map only draws unconfirmed pins when
+asked, and watching forty pins vanish the instant you clicked is not feedback.
+The Places tab's selection bar carries the same toggle.
 
 **The loop is also how you draw an area.** *Save as area…* at the bottom of that
 menu writes it as a region's boundary, which is what lets "assign regions by
