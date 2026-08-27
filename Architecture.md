@@ -72,8 +72,10 @@ encodes a decision:
   briefly filed on the wrong day. Everything that draws the trip — itinerary,
   calendar file, print sheet, map — still reads `day_id`/`arrive_day_offset`, so
   they stay; they are just no longer chosen by hand.
-- **`honeymoon_regions.boundary`** — a drawn polygon, which is what lets "assign
-  regions by location" be exact rather than nearest-centre.
+- **`honeymoon_regions.boundary`** — a polygon, which is what lets "assign regions
+  by location" be exact rather than nearest-centre. It is drawn with the map's
+  **lasso** and saved from the lasso's own menu; the separate boundary tool was
+  removed in v0.9.57, since it drew the same shape worse.
 - **`honeymoon_travel.arrive_day_offset`** — how many days after departure a leg
   lands (0 same day, 1 a red-eye). Relative to the leg's own day rather than an
   absolute date, so inserting or reordering days can't strand an arrival on the

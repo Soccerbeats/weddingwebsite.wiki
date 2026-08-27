@@ -360,8 +360,16 @@ wrong for someone else's trip. Progress shows on the dashboard.
 
 **Map tab.** The map runs **full-bleed** — it fills the whole content area edge to
 edge and top to bottom, and nothing on this tab scrolls. The filter row sits
-above it; the legend, the selected-place card and the lasso actions float *over*
-the map rather than taking height from it.
+above it and decides *which pins are shown*; everything that acts on the map
+floats **over** it rather than taking height from it — the legend bottom-left,
+the itinerary top-left, and the tools top-right.
+
+**The tools live on the map, top-right**: **⤢ Fit**, **⊞ Split**, **+ Add**,
+**📏 Measure** and **◯ Lasso**, in one panel. Whatever the armed tool needs stacks
+underneath them in the same column — the measure hint, the lasso's menu, the
+selected place's card — so nothing up there can cover anything else. Measure and
+lasso disarm each other: they both want the map's pointer, and two armed at once
+was a way to get clicks that did nothing.
 
 **⊞ Split** turns this tab into all three planning tabs at once: the itinerary
 down the left in a single column, the place library down the right, the map still
@@ -391,10 +399,20 @@ wherever the map is to where it is going, pulling back through wider zooms on th
 way and settling in — the arc is what tells you *where* you just went. Arriving
 at the page still frames instantly.
 
-**Lasso select.** Hit **◯ Lasso select** and drag to draw a freehand loop around
-any pins you want; everything inside is selected and gets a dark ring. A floating
-bar then offers the same verbs as the Places tab — set status, mark reviewed,
-delete, clear.
+**Lasso select.** Hit **◯ Lasso** and drag to draw a freehand loop around any pins
+you want; everything inside is selected and gets a dark ring. The loop stays drawn
+until you start another. A menu opens **under the Lasso button** offering the same
+verbs as the Places tab — set status, mark reviewed, delete, clear — and those
+verbs only appear when the loop actually caught something.
+
+**The loop is also how you draw an area.** *Save as area…* at the bottom of that
+menu writes it as a region's boundary, which is what lets "assign regions by
+location" on the Places tab be exact rather than nearest-centre. A loop round
+empty water is still a boundary worth saving, so the control is offered even when
+no pins were caught. The freehand path is thinned to at most 120 points before it
+is stored — far past the resolution anything reads it at. There used to be a
+separate **✏️ Draw an area** tool that collected vertices click by click; it was a
+second, worse way to draw the same shape and is gone.
 
 The Places tab's own selection bar carries the same verbs — **Add to day…**, the
 **⋯** field menu, mark reviewed, delete — so which ones you get doesn't depend on
@@ -425,9 +443,8 @@ The view always fits itself to whatever is currently showing: with no
 filters it frames Singapore and Bali together; filter to a region and it zooms to
 that island; pick a day and it zooms to that day's stops and draws the route
 between them in order, numbered. Pin colour is the category, and the legend lists
-only the categories actually on screen. Click a pin and its detail card opens in the
-**top-right corner**, clear of the legend and the itinerary panel, with an *Open
-in Google Maps* link.
+only the categories actually on screen. Click a pin and its detail card opens **under the tools**, in the
+same top-right column, with an *Open in Google Maps* link.
 
 ## Stays
 
