@@ -364,6 +364,15 @@ above it and decides *which pins are shown*; everything that acts on the map
 floats **over** it rather than taking height from it — the legend bottom-left,
 the itinerary top-left, and the tools top-right.
 
+**⤢ Full screen**, at the right-hand end of the tab row, hands the map the site
+nav and the admin sidebar — on a 1440×900 laptop that takes it from 1136×522 to
+1392×642. The button becomes **⤢ Exit full screen** in place and **Esc** leaves
+too. It sits outside the scrolling tab strip, so on a phone the tabs scroll
+behind it and the way out never scrolls off screen. It is deliberately **not
+remembered between visits**, and it switches itself off when you leave the Map
+tab or the portal — a page with no navigation and no visible way back reads as
+broken, so it is never one you can arrive at.
+
 **The tools live on the map, top-right**: **⤢ Fit**, **⊞ Split**, **+ Add**,
 **📏 Measure** and **◯ Lasso**, in one panel. Whatever the armed tool needs stacks
 underneath them in the same column — the measure hint, the lasso's menu, the

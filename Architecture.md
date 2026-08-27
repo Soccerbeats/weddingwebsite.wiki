@@ -155,3 +155,20 @@ of the nav again.
 ---
 
 [← All pages](Home)
+
+## Full-screen mode (`hm-fullscreen`)
+
+The honeymoon map's **⤢ Full screen** button hides the site nav and the admin
+sidebar. What it hides lives in *ancestor* trees — `AppShell` renders the nav,
+`AdminShell` the sidebar — while the button lives in `HoneymoonShell` far below
+both, so it is driven by a **class on `<html>`** rather than by React state.
+`AppShell` already toggles a root class this way for the scrollbar gutter.
+
+- The rules are four selectors at the end of `src/app/globals.css`, keyed on
+  `data-site-nav`, `data-admin-sidebar`, `data-admin-topbar`, `data-admin-frame`
+  and `data-demo-banner`. They sit **outside every `@layer`**, so they beat the
+  Tailwind utilities they override without `!important`.
+- `HoneymoonShell` removes the class on unmount, on Escape, and when the route
+  leaves the Map tab. Any of those failing would leave the whole admin panel
+  without navigation and nothing on screen to explain why, so all three are
+  there rather than only the one the button needs.
