@@ -377,6 +377,13 @@ holding the middle. It is for the part of planning you cannot do one tab at a
 time — putting a place on a day while looking at where it actually is, and
 watching the day you just changed redraw beside it.
 
+**A stop row in that column is two lines**, not one: the place name and its type
+on top, the clock and the length underneath, and the preset times (09:00 / 12:30 /
+19:00, and *straight after the last stop*) only while the time box has focus. Six
+controls on one line in a 400px column left the name — the thing the row is about
+— with nothing, and the pair of lines is *shorter* than the one line was, because
+the one line wrapped. The full-width Itinerary tab keeps the single line.
+
 The two side columns are **the real tabs, not summaries of them**: inline edits,
 drag-to-reorder, the overflow menus, bulk selection and the place editor all work
 exactly as they do on their own pages, and each carries a `Full tab ↗` link out.
