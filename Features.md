@@ -26,7 +26,7 @@
 - **Dashboard**: At-a-glance overview cards (countdown, RSVPs, guest list, content, seating, Q&A). The **RSVPs & Guests** card includes an **RSVP Deadline** stat showing days left before the RSVP cutoff — amber within 7 days, red once the deadline has passed, "—" if no deadline is set.
 - **RSVP Management**:
   - Stats cards: Total RSVPs, Total Attending (individual guest count), Declined, Missing RSVPs (invited but no response)
-  - Filter by: All, No Response, Attending, Declined, Not Invited, Bride's Side, Groom's Side
+  - Filter by: All, No Response, Attending, Declined, Likely Not Coming, Invited, Not Invited, Bride's Side, Groom's Side, **🧒 Kids Meal** (households with anyone on a child's plate), 📝 Noted, ⚠️ Issue, 📌 Need
   - Name search — **type a name and press Enter to check that guest off**; the box clears and keeps focus so names can be worked through rapidly (see *Guest List — Rapid Check-Off*)
   - Party sub-rows: additional party members appear as soft gray sub-rows under the head guest row, with their dietary data
   - Responsive guest table: columns are measured and dropped by priority as the window narrows (Contact → Notes → Address → Donated → Relation → checkbox), so Name/Party/Invited/RSVP/Actions always stay readable and Edit/Delete are never cut off or stacked

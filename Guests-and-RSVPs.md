@@ -17,6 +17,23 @@ Details:
 - The top match is taken **within the active filter tab** — with *Attending* selected, Enter picks from that subset only.
 - A confirmation pill appears next to the "Showing N of M guests" line; the existing "{n} selected" bar tracks the running total for bulk actions.
 
+## Guest List — Filters
+
+The filter row above the table narrows it to one group at a time, and the search
+box narrows whatever is showing. Both also narrow the **mailing-list export** —
+the button's count tells you how many rows are in the file.
+
+Most filters read a column on the guest row: *No Response*, *Attending*,
+*Declined*, *Likely Not Coming*, *Invited*, *Not Invited*, the two sides,
+*📝 Noted*, *⚠️ Issue* and *📌 Need*.
+
+**🧒 Kids Meal** is the exception: dietary answers live on the household's RSVP,
+not on the guest row, so it matches **any household where at least one person is
+on a child's plate** — which is what you want, because the row *is* the
+household. A family of four with one child on a kids' meal is one row you want to
+see. Someone marked *Not Eating* is not counted, even if a kids' meal was ticked
+before that: not eating overrides the rest.
+
 ## Guest List — Bulk Editing
 
 Tick guests with the row checkboxes (or the header checkbox to take everything currently visible), then use the bar above the table:
