@@ -131,6 +131,62 @@ Each party member gets their own card on the RSVP form with checkboxes:
 
 Dietary checkboxes appear once a member is marked **Attending**. Saved dietary choices are restored when re-opening a submitted RSVP. Unnamed guest slots require the submitter to enter a name before marking them as attending.
 
+The same answers can be typed in from the admin side — open a guest's card on the
+**Guest List** tab and each person in the party has their own row of pills. That
+is how the people who told you in person get recorded; most of them never filled
+the form in at all. The answer is stored on the household's RSVP either way, and
+the seating export reads it from there.
+
+## The Couple on the Guest List
+
+The two of you need to be on the guest list so the seating chart can give you
+chairs and the kitchen can count your plates. You are **not** guests, though, and
+nothing counts you as invited.
+
+1. **Admin → RSVPs & Guests → Guest List**.
+2. While you are not on the list, a banner offers **Add the couple**. Click it.
+3. One row is created holding both of you, with the names taken from
+   **Settings → Bride / Groom**, party size 2, marked attending.
+4. **Edit** that row to change anything — the names included, which is how
+   settings saying "Heaven" becomes a place card saying "Heaven Lucas" — and to
+   set each of your dietary restrictions, exactly as for a guest.
+
+The row pins to the top of the list with a 💍 badge. It is excluded from **Total
+Invited**, **missing RSVPs** and the other four statistics, from the mailing
+export (nobody posts themselves an invitation), and from the RSVPs tab's list of
+replies — the dietary answers are storage, not a reply.
+
+Both of you then appear in the seating panel as separate people to drag onto a
+table.
+
+> Under the hood this is one ordinary household of two, which is why the seating
+> chart needed no changes at all to seat you. The only difference is the `kind`
+> column marking the row as the couple.
+
+## Vendors
+
+The photographer, the DJ, the planner — at the wedding working, usually being
+fed, and none of it an invitation. They are kept entirely apart from the guest
+list, on their own tab.
+
+1. **Admin → RSVPs & Guests → Vendors**.
+2. **+ Add vendor**. Fill in name, role (there is a list of the usual ones to
+   pick from, but you can type anything), company, email, phone.
+3. **Needs a meal** — leave it ticked if their contract includes a plate. Untick
+   it and they stay on the sheet but stop counting toward the vendor plates.
+4. **Food preference** — the same pills the guest cards use. Nothing selected
+   means the standard plate, the chicken.
+5. **Notes** — arrival time, where they set up, anything the planner needs.
+
+**One row is one person.** A DJ who brings an assistant is two rows sharing a
+company, because one row with a headcount of two cannot say which of them is the
+one who eats no gluten.
+
+Vendors never appear on the floor plan and never take a chair. They reach the
+caterer through the seating export — turn on **Also show → Vendors** and they
+print as their own block, with their own row of plate counts in the kitchen
+summary. See [Seating and the Export](Seating-and-the-Export).
+
 ---
 
 [← All pages](Home)

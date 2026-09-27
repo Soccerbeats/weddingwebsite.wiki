@@ -12,7 +12,8 @@ with the screenshots.
 
 ## Using the admin panel
 
-- **[Guests and RSVPs](Guests-and-RSVPs)** — The guest list, bulk editing, the mailing-list export, CSV format and the RSVP flow.
+- **[Guests and RSVPs](Guests-and-RSVPs)** — The guest list, bulk editing, the mailing-list export, CSV format, the RSVP flow, the couple and the vendors.
+- **[Seating and the Export](Seating-and-the-Export)** — The chart's two views, the couple, vendors, and the sheet you hand the caterer.
 - **[Registry](Registry)** — The honeymoon fund and the Target/Amazon product registry.
 - **[Finances](Finances)** — Budget lines, payers, contributors, receipts and the payment schedule.
 - **[Honeymoon Portal](Honeymoon-Portal)** — The private trip planner: map, itinerary, travel, places, stays, excursions, guide.

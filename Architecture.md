@@ -22,7 +22,8 @@
 | `rsvps` | Guest RSVP submissions |
 | `guest_list` | Pre-populated guest list with contact info |
 | `wip_toggles` | Per-page WIP/Hidden toggle state |
-| `seating_*` | Seating chart room/table/assignment data |
+| `seating_*` | Seating chart room/table/assignment data (`floor_plans`, `floor_plan_room`, `floor_plan_walls`, `seating_tables`, `seat_assignments`) |
+| `vendors` | The photographer, the DJ, the planner — name, role, company, contact, `needs_meal`, and a `dietary` JSONB in the same shape an RSVP stores. Deliberately **not** `guest_list` rows: a vendor is never invited, never RSVPs, never belongs to a party and never takes a chair. One row is one person |
 | `donations` | Wedding/shower gifts from guests (Registry page) |
 | `finance_settings` | Headcount and payment-plan config (single row) |
 | `finance_categories` / `finance_items` / `finance_subitems` | Budget sections, line items, and component parts |
@@ -47,6 +48,15 @@
 | `honeymoon_archives` | A whole trip frozen as JSON, for snapshots and for outliving the honeymoon |
 | `honeymoon_routes` / `honeymoon_weather` / `honeymoon_rates` | Fetch caches: OSRM driving times and geometry, Open-Meteo forecasts and normals, exchange rates |
 | `honeymoon_price_checks` | Price history for a shortlisted stay, recorded by the bookmarklet |
+
+One column on `guest_list` is worth knowing about:
+
+- **`guest_list.kind`** — `guest` for everyone invited, `couple` for the two
+  getting married. The couple are on the guest list so the seating chart can seat
+  them and the kitchen can count their plates, but they were not invited to their
+  own wedding, so every statistic, the mailing export and the RSVP responses list
+  filter to `kind = 'guest'`. Rows written before the column carry `NULL`, which
+  reads as `guest` — the absence of an answer means guest, never "unknown".
 
 Three columns on those honeymoon tables are worth knowing about, because each one
 encodes a decision:

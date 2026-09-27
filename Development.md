@@ -28,7 +28,8 @@ they are cheap to run before a commit.
 |---|---|
 | `npm run check:types` | `tsc --noEmit` over the app *and* the scripts |
 | `npm run lint` | ESLint |
-| `npm run check:honeymoon` | Distances, date maths, URL parsing, the calendar grid, `.ics` output, travel arcs and overnight legs, stay ranking, search ranking, seed integrity — 257 assertions |
+| `npm run check:honeymoon` | Distances, date maths, URL parsing, the calendar grid, `.ics` output, travel arcs and overnight legs, stay ranking, search ranking, seed integrity, journeys, time zones, the budget, opening hours, sunrise/sunset — 659 assertions |
+| `npm run check:seating` | Who takes a chair (a party member who declined takes none), seat-index allocation, moves, swaps, gathering a split party, auto-seating, the plan's warnings, and the export: tallies, vendor plates, the grand total, the spreadsheet and the one-page fit maths — 199 assertions |
 | `npm run check:changelog` | The changelog parser against fixtures *and* the real `CHANGELOG.md` — 56 assertions |
 | `npm run check:photos` | The photo route: thumbs, resizing, 404s, the traversal guard |
 | `npm run check:finance` | Budget arithmetic |

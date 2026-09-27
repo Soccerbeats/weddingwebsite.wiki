@@ -12,6 +12,7 @@
 **Using the admin panel**
 
 - [Guests and RSVPs](Guests-and-RSVPs)
+- [Seating and the Export](Seating-and-the-Export)
 - [Registry](Registry)
 - [Finances](Finances)
 - [Honeymoon Portal](Honeymoon-Portal)
