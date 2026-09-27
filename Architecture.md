@@ -19,7 +19,7 @@
 
 | Table | Purpose |
 |-------|---------|
-| `rsvps` | Guest RSVP submissions |
+| `rsvps` | Guest RSVP submissions. `dietary_restrictions` is a JSONB array, one entry per attending person, matched to a seat by name: `{ name, vegetarian, vegan, gluten_free, nut_allergy, other, other_text, kids_meal, no_meal }`. The last two decide the *plate* rather than modify it — a kids' meal is a different plate, `no_meal` is a chair with no plate against it, so **plates ≠ chairs** once anyone is marked not eating |
 | `guest_list` | Pre-populated guest list with contact info |
 | `wip_toggles` | Per-page WIP/Hidden toggle state |
 | `seating_*` | Seating chart room/table/assignment data (`floor_plans`, `floor_plan_room`, `floor_plan_walls`, `seating_tables`, `seat_assignments`) |

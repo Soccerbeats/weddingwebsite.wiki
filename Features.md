@@ -12,7 +12,7 @@
 - **Registry**: Tabbed page with two sections:
   - 🌴 **Honeymoon Fund** — Experience items with contribution flow via Venmo, Cash App, Zelle, PayPal (deep links, app-first)
   - 🛍️ **Registry** — Product grid linked to Target and Amazon; shows thumbnail, title, price, description; clicking opens the product page directly
-- **RSVP**: Guest RSVP form with name verification against guest list
+- **RSVP**: Guest RSVP form with name verification against guest list. Per-person dietary answers: Vegetarian, Vegan, Gluten Free, Nut Allergy, Other (+ free text), **Kids' Meal** and **Not Eating** (a seat with no plate — the baby whose food comes with them; ticking it clears the rest)
 - **Animations**:
   - Hero collapse (desktop): scroll down → hero condenses to strip + scattered polaroid photos fly in; scroll up → reverses
   - Hero collapse (mobile): swipe up → hero squishes vertically into center third while top/bottom photos slide in from edges; swipe down reverses; particle burst (gold sparks + rose petals) fires at strip seams on both collapse and expand

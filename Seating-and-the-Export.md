@@ -115,12 +115,18 @@ there) or *Spreadsheet* (.csv).
 
 ### What prints
 
-- **For the kitchen** — two rows of tiles with the same seven columns, so a
-  number reads straight down. **Guests**: seated, then one tile per restriction,
-  then *Chicken*. **Vendors**: vendor plates, the same restrictions, *Chicken*.
-  Underneath, the grand total — "117 plates in total — 111 guests and 6 vendors
-  (2 vendors not eating)". The two are counted apart because a vendor meal is
-  usually its own line on its own contract, and often a cheaper plate.
+- **For the kitchen** — two rows of tiles with the same nine columns, so a
+  number reads straight down. **Guests**: plates, then one tile per answer
+  (the five restrictions, *Kids meal*, *Not eating*), then *Chicken*.
+  **Vendors**: the same columns again — their *Not eating* is counted from the
+  *Needs a meal* checkbox rather than from a dietary answer. Underneath, the
+  grand total — "114 plates in total — 110 guests and 4 vendors (not eating: 1
+  guest, 1 vendor)". Guests and vendors are counted apart because a vendor meal
+  is usually its own line on its own contract, and often a cheaper plate.
+
+  **The first tile is plates, not chairs.** They are the same number until
+  somebody is marked *not eating*, and then they are not — a caterer handed the
+  headcount would cook one too many. The chairs are on each table's own heading.
 - **The legend** — what each restriction code means.
 - **A block per table** — name, type, occupancy, the counts line, and the roster
   if names are on. Restriction codes in the counts line are drawn as the same
@@ -132,13 +138,33 @@ there) or *Spreadsheet* (.csv).
   only* it collapses to the tally plus the one thing a count cannot carry — who
   is **not** getting a plate.
 
+### The seven answers
+
+Five of them are **restrictions** — things that change what is *on* a plate:
+Vegetarian, Vegan, Gluten free, Nut allergy, Other (with a free-text note).
+
+Two of them decide the plate itself:
+
+- **Kids meal** — a child's plate instead of the adult one. Still a plate, so it
+  still counts toward the total; it is simply not the chicken. It can sit
+  alongside a restriction, because a child can be gluten free too.
+- **Not eating** — a chair with no plate against it. The baby whose food comes
+  with their mother. They are still seated, still on the roster, still counted in
+  "seated of" on their table — they are just not a meal. Ticking it clears the
+  other answers and greys them out, in both the RSVP form and the admin card:
+  restrictions on a plate that is not being served say nothing, and "not eating,
+  vegetarian" leaves the kitchen to guess which half was meant.
+
 ### "Chicken", not "no restrictions"
 
-A plate carrying no restriction prints as **Chicken**, because the standard plate
-is the chicken. This is the whole of what can honestly be said: the RSVP form has
-never asked for an entrée, so the sheet cannot tell you how many want the fish.
-Someone who would have chosen the fish is currently indistinguishable from
-someone who wanted the chicken.
+A plate carrying no answer at all prints as **Chicken**, because the standard
+plate is the chicken. This is the whole of what can honestly be said: the RSVP
+form has never asked for an entrée, so the sheet cannot tell you how many want
+the fish. Someone who would have chosen the fish is currently indistinguishable
+from someone who wanted the chicken.
+
+A kids' meal and a *not eating* are **not** counted as chicken — both are
+answers, so neither falls into the no-answer bucket.
 
 ### Counts only fits on one page
 
@@ -168,10 +194,10 @@ counts rows. Each restriction is its own `yes`/blank column so a pivot table
 totals them without anyone parsing anything.
 
 Columns: Table, Seat, Name, *(Household)*, *(Side)*, *(Role, Meal)*, RSVP, the
-five restrictions, Note. Role and Meal appear only when Vendors is on — a
+seven answers (five restrictions, Kids meal, Not eating), Note. Role and Meal appear only when Vendors is on — a
 vendor's role is not a household, and "is this one eating" is a question no guest
-column asks. Every guest row has `Meal = yes`, so totalling that column counts
-every plate in the file. Note that this is the printed grand total *plus* anyone
+column asks. A guest row is `Meal = yes` unless they are marked *not eating*, so
+totalling that column counts every plate in the file. Note that this is the printed grand total *plus* anyone
 not seated yet: the sheet counts chairs, the spreadsheet counts people.
 
 The file is named `seating-chart-YYYY-MM-DD.csv`, so a folder of them sorts by
@@ -180,7 +206,9 @@ date.
 ## Where the numbers come from
 
 Dietary answers live on the RSVP (`rsvps.dietary_restrictions`), one entry per
-attending person, matched to a seat **by name**. That is the only thread tying a
+attending person, matched to a seat **by name**. Each entry is a set of booleans
+— `vegetarian`, `vegan`, `gluten_free`, `nut_allergy`, `other` (+ `other_text`),
+`kids_meal`, `no_meal`. That is the only thread tying a
 chair to a restriction, which is why renaming someone in the guest list carries
 the rename to both their chair and their dietary answer.
 

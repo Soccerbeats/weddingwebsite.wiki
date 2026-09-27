@@ -128,6 +128,8 @@ The primary guest shows a fixed green **Attending** pill rather than checkboxes,
 Each party member gets their own card on the RSVP form with checkboxes:
 - Vegetarian, Vegan, Gluten Free, Nut Allergy
 - **Other** — checking this reveals a required text input; the form cannot be submitted until it is filled in
+- **Kids' Meal** — a child's plate instead of the adult one. Still a meal, so it still counts toward the total; it is simply not the chicken. It can be combined with a restriction, because a child can be gluten free too
+- **Not Eating** — a seat with no meal against it: the baby whose food comes with their mother. They are still seated and still on the seating chart; they are just not counted as a plate. Ticking it clears and greys out every other box, because restrictions on a plate that is not being served say nothing — and "not eating, vegetarian" would leave the kitchen guessing which half was meant
 
 Dietary checkboxes appear once a member is marked **Attending**. Saved dietary choices are restored when re-opening a submitted RSVP. Unnamed guest slots require the submitter to enter a name before marking them as attending.
 
