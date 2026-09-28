@@ -33,7 +33,7 @@ they are cheap to run before a commit.
 | `npm run check:changelog` | The changelog parser against fixtures *and* the real `CHANGELOG.md` — 56 assertions |
 | `npm run check:photos` | The photo route: thumbs, resizing, 404s, the traversal guard |
 | `npm run check:finance` | Budget arithmetic |
-| `npm run check:finance:db` | The same against a live database |
+| `npm run check:finance:db` | The same against a live database, **plus the real route handlers** — CRUD, validation, injection safety, and the settings singleton on every verb the UI sends |
 | `npm run check:finance:ui` | The finance UI's contracts |
 | `npm run audit:finance` | A deeper sweep over the finance logic |
 

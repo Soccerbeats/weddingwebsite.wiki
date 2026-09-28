@@ -37,6 +37,35 @@ docker cp <container>:/app/public/photos ./backup/photos
 docker cp <container>:/app/public/config ./backup/config
 ```
 
+## "Unknown resource" when saving something
+
+**Symptom:** an admin editor refuses to save and the error says *Unknown
+resource*. Seen on Finances → Settings, where changing the guest headcount did
+nothing (fixed in v0.9.100).
+
+**Cause:** the finance and honeymoon APIs are each one generic route
+(`/api/admin/finances/[resource]`, `/api/admin/honeymoon/[resource]`) with a
+whitelist of tables. Anything not in that whitelist answers `404 Unknown
+resource`. A resource that is a **singleton** — one row, no id, no create, no
+delete — cannot be in the whitelist, so it is special-cased by name instead.
+
+**The trap:** that special case has to exist in *every verb that can reach it*.
+`settings` had one in `POST` but not in `PATCH`, and every editor in the finance
+suite saves with a PATCH — so the endpoint looked healthy (a POST to the same
+path worked perfectly) while a whole tab silently could not save.
+
+**If you see it again:**
+
+1. Open the network tab and read the **method** as well as the path. A 404 on
+   `PATCH /api/admin/<area>/<thing>` where `POST` works is this exact shape.
+2. Find the handler for that verb and check whether the singleton branch is
+   there, or whether it fell through to the whitelist lookup.
+3. Put the branch in a shared function called from both verbs rather than
+   copying it, which is what let the two drift in the first place.
+
+**Covered by:** `npm run check:finance:db`, which drives the real route handlers
+against a real Postgres and now asserts the verb the UI actually sends.
+
 ---
 
 [← All pages](Home)
