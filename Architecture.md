@@ -25,7 +25,7 @@
 | `seating_*` | Seating chart room/table/assignment data (`floor_plans`, `floor_plan_room`, `floor_plan_walls`, `seating_tables`, `seat_assignments`) |
 | `vendors` | The photographer, the DJ, the planner — name, role, company, contact, `needs_meal`, and a `dietary` JSONB in the same shape an RSVP stores. Deliberately **not** `guest_list` rows: a vendor is never invited, never RSVPs, never belongs to a party and never takes a chair. One row is one person |
 | `donations` | Wedding/shower gifts from guests (Registry page) |
-| `finance_settings` | Headcount and payment-plan config (single row) |
+| `finance_settings` | Headcount (adults, minors, drinkers) and payment-plan config (single row) |
 | `finance_categories` / `finance_items` / `finance_subitems` | Budget sections, line items, and component parts |
 | `finance_payers` | Who pays, with share percentages |
 | `finance_purchases` | Spend log, linked to a payer and either a budget line or a whole section |
@@ -49,8 +49,15 @@
 | `honeymoon_routes` / `honeymoon_weather` / `honeymoon_rates` | Fetch caches: OSRM driving times and geometry, Open-Meteo forecasts and normals, exchange rates |
 | `honeymoon_price_checks` | Price history for a shortlisted stay, recorded by the bookmarklet |
 
-One column on `guest_list` is worth knowing about:
+Two columns on `guest_list` are worth knowing about:
 
+- **`guest_list.under_21`** — the household themself; each companion carries their
+  own `under21` inside `party_members`, the same way `attending` does. It is not a
+  dietary answer and changes no plate — an under-21 guest eats the adult dinner.
+  It exists so a budget line set to *Drinkers (21+)* is charged for the people who
+  can drink. The flag travels **with the person**, never by their index in the
+  party: `partyAttendees()` skips anyone who declined, so an index lookup
+  afterwards would hand one person's age to the next one along.
 - **`guest_list.kind`** — `guest` for everyone invited, `couple` for the two
   getting married. The couple are on the guest list so the seating chart can seat
   them and the kitchen can count their plates, but they were not invited to their

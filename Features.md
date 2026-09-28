@@ -42,6 +42,7 @@
   - RSVP submission syncs email/phone/rsvp_status and resolved party member names back to guest_list
   - Party sub-rows visible in guest list table
   - **The couple** — an *Add the couple* banner puts the two of you on the list as one row (names seeded from Settings), so the seating chart can give you chairs and the kitchen can count your plates. Pinned to the top with a 💍 badge, and left out of the invitation statistics, the mailing export and the RSVP responses list
+  - **Under 21** — a toggle on every person in a guest's card (the household themself and each companion). Not a dietary answer: they eat the adult dinner. It feeds the **Drinkers (21+)** count on Finances → Settings, so a bar line is charged only for the people who can drink. See [Finances](Finances)
   - **Vendors tab** — the photographer, the DJ, the planner: name, role, company, contact, whether their contract includes a meal, their food preference and a note. One row is one person. They never take a chair; they appear on the seating export behind *Also show → Vendors*
 - **Photo Management**: Upload, drag-reorder, heart to publish, thumbnail API (`/api/photos/[filename]/thumb`), edit titles/descriptions, delete; **"Set Venue Photo"** button assigns a photo to display in the Venue section on the home page. Hearting a photo re-sorts it to the top without jumping the page (scroll position preserved); a floating **↑** button scrolls back to the top of the grid
 - **Timeline Editor**: Create and manage milestones with up to 2 photos each; oldest-first order

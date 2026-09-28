@@ -156,6 +156,30 @@ is how the people who told you in person get recorded; most of them never filled
 the form in at all. The answer is stored on the household's RSVP either way, and
 the seating export reads it from there.
 
+## Guest List — Who Is Under 21
+
+Every person in a guest's card has an **Under 21** toggle, below their dietary
+pills: the household themself, and each companion on their own row. It is
+deliberately not one of the dietary pills, because it is not a dietary answer —
+someone under 21 eats the same adult dinner as everybody else. It changes one
+thing only: the bar.
+
+Marking people here feeds the **Drinkers (21+)** count on
+[Finances](Finances) → Settings, which a budget line set to *Drinkers* is charged
+against. Settings shows how many of the people you expect are marked under 21 and
+offers a one-click **Use N drinking** button; as with every other guest-list
+figure there, it is a suggestion, never read into the budget automatically.
+
+Who gets counted: everyone you expect to take a chair. A household that has not
+answered yet still counts — a bar is booked long before the last RSVP lands, and
+it is the same assumption the seating chart makes when it still draws them their
+chairs. A household that declined, is likely not coming, or was never invited
+counts nobody.
+
+The flag rides with the person, not with their position in the party, so
+marking the second of three people and later having the first decline does not
+shift anyone's age onto somebody else.
+
 ## The Couple on the Guest List
 
 The two of you need to be on the guest list so the seating chart can give you

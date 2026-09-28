@@ -23,7 +23,7 @@ Below that: **Section progress** — how far each section's bill has been paid d
 
 ## Budget
 
-**Budget** — sections and line items. Each line is `Unit cost × Qty`, and **Qty from** decides where the quantity comes from: *Fixed* (you type it), or *Adults* / *Minors* / *All guests* (driven by the headcount in Settings, so a headcount change ripples through dinner, kids' meals and the bar at once). The **Paid** toggle replaces the spreadsheet's bold convention.
+**Budget** — sections and line items. Each line is `Unit cost × Qty`, and **Qty from** decides where the quantity comes from: *Fixed* (you type it), or *Adults* / *Minors* / *Drinkers (21+)* / *All guests* (driven by the headcount in Settings, so a headcount change ripples through dinner, kids' meals and the bar at once). The **Paid** toggle replaces the spreadsheet's bold convention.
 
 Click the ▶ on any line to expand it for notes, a list of payments made against it, and **Break into parts** — build a line from components that sum into it, the way Appetizers reaches $1,700 from six dishes. A line using parts ignores its own cost and quantity.
 
@@ -54,7 +54,10 @@ Filter by payer or search; the footer totals whatever is on screen. Leaving a pa
 ## Settings
 
 **Settings** — headcount, payers and the payment plan.
-- *Headcount*: adult and minor counts. Your guest list is shown alongside as a reference with a one-click **Use** button, but it is never read automatically — a late RSVP shouldn't quietly move a $33k total, and the guest list has no adult/minor marker anyway.
+- *Headcount*: adult and minor counts, plus a **Drinkers (21+)** count. Your guest list is shown alongside as a reference with one-click **Use** buttons, but it is never read automatically — a late RSVP shouldn't quietly move a $33k total, and the guest list has no adult/minor marker anyway.
+- *Drinkers are some of your adults, not extra guests.* Someone under 21 eats the adult dinner like everybody else; they just cost the bar nothing. So **All guests** stays adults + minors and never adds the drinkers in, and only a line set to *Drinkers (21+)* reads that count.
+- *Where the number comes from:* mark people **Under 21** in the guest editor (see [Guests and RSVPs](Guests-and-RSVPs)) and Settings offers a **Use N drinking** button next to the invited and attending ones. It counts everyone you expect — silence counts as coming, the same assumption the seating chart makes — and leaves out anyone who declined, is likely not coming, or was never invited.
+- *If a line says Drinkers and the count is zero,* that line totals $0 and nothing else on the page looks wrong. The Overview raises it under **Possible mistakes**, naming the line.
 - *Who pays*: an editable list with a share percentage each, 50/50 by default. Shares split whatever the contributions don't cover. Someone who buys things but owes nothing — a parent picking up the decor — gets **0%**; their spending still shows, as a credit. Shares that don't total 100% still work; each person is charged their slice of the total.
 - *Payment plan*: leave the horizon blank to count down to your wedding date automatically, or set a fixed number of months. Days-between-paychecks drives the per-paycheck figure (14 for every other week).
 
@@ -68,7 +71,7 @@ Filter by payer or search; the footer totals whatever is on screen. Leaving a pa
 **Everything else on the page**
 
 - **Paid status is derived**, not remembered: *Not paid / Part paid / Paid / Overpaid* computed from real payments. The manual tick survives as an override, and the page tells you when the two disagree ("Ticked paid, but the payments don't cover it").
-- **Cost per guest** with the marginal cost of one more adult — every line whose quantity tracks the headcount, at its unit cost — plus what a table of ten adds. Useful while the invite list is still moving.
+- **Cost per guest** with the marginal cost of one more adult — every line whose quantity tracks the adults, the drinkers or all guests, at its unit cost — plus what a table of ten adds. Drinker lines count because one more adult guest is normally one more person at the bar. Useful while the invite list is still moving.
 - **Possible mistakes** flags payments with the same amount and overlapping wording (it finds the duplicate *Suit* / *Austin Suit* $300 entries) and lines paid at more than double their budget.
 - **What if…** re-runs the real engine against a different headcount, a contingency buffer, or pledges not arriving. Nothing is saved.
 - **Trend** — a reading is stored each day you open the page, so the budget's drift over time becomes visible.
