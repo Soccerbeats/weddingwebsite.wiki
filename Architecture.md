@@ -49,6 +49,19 @@
 | `honeymoon_routes` / `honeymoon_weather` / `honeymoon_rates` | Fetch caches: OSRM driving times and geometry, Open-Meteo forecasts and normals, exchange rates |
 | `honeymoon_price_checks` | Price history for a shortlisted stay, recorded by the bookmarklet |
 
+One shape in the finance API is worth knowing about:
+
+- **A `PATCH` whose body is a bare array reorders**, in one transaction, with each
+  row's index becoming its `sort_order`. A row may also carry `category_id`, and
+  that is how a budget line dragged into another section moves: the reparenting
+  and the ordering are a single write, so the line is never momentarily ordered
+  against a section it does not belong to. Only honoured on tables that have the
+  column. The arithmetic behind the drag — what order results from dropping one
+  line on another — lives in `src/lib/budgetOrder.ts`, apart from the component,
+  because the same answer drives both the optimistic redraw and the rows sent to
+  the server; written twice, a drop could look like one thing and be stored as
+  another.
+
 Two columns on `guest_list` are worth knowing about:
 
 - **`guest_list.under_21`** — the household themself; each companion carries their

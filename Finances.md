@@ -23,7 +23,7 @@ Below that: **Section progress** — how far each section's bill has been paid d
 
 ## Budget
 
-**Budget** — sections and line items. Each line is `Unit cost × Qty`, and **Qty from** decides where the quantity comes from: *Fixed* (you type it), or *Adults* / *Minors* / *Drinkers (21+)* / *All guests* (driven by the headcount in Settings, so a headcount change ripples through dinner, kids' meals and the bar at once). The **Paid** toggle replaces the spreadsheet's bold convention.
+**Budget** — sections and line items. Drag a line by the handle at its left to reorder it, or to move it into another section — including one that is still empty, which is the only way to put the first line in it. It works by keyboard too: tab to a handle, Space to lift, arrows to move, Space to drop, Escape to cancel. On a phone, hold the handle briefly before dragging so the list can still be scrolled. Each line is `Unit cost × Qty`, and **Qty from** decides where the quantity comes from: *Fixed* (you type it), or *Adults* / *Minors* / *Drinkers (21+)* / *All guests* (driven by the headcount in Settings, so a headcount change ripples through dinner, kids' meals and the bar at once). The **Paid** toggle replaces the spreadsheet's bold convention.
 
 Click the ▶ on any line to expand it for notes, a list of payments made against it, and **Break into parts** — build a line from components that sum into it, the way Appetizers reaches $1,700 from six dishes. A line using parts ignores its own cost and quantity.
 
