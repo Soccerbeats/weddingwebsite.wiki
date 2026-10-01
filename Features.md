@@ -3,7 +3,7 @@
 *The full list. The [README](https://github.com/Soccerbeats/weddingwebsite) carries a shorter version.*
 
 ## Public Site
-- **Home Page**: Hero slideshow that collapses into a condensed strip on scroll (desktop), countdown timer, intro text, and About section all on one page. Content below the hero is built as a stack of overlapping "bands" — each section has rounded top corners (40px radius) and a soft drop shadow so the section boundaries and rounded edges read clearly against the blush page background. The Details & FAQ section is a fully-rounded white card, and the Explore (nav cards) section below it is white.
+- **Home Page**: Hero slideshow that collapses into a condensed strip on scroll, countdown timer, intro text, and About section all on one page. Content below the hero is built as a stack of overlapping "bands" — each section has rounded top corners (40px radius) and a soft drop shadow so the section boundaries and rounded edges read clearly against the blush page background. The Details & FAQ section is a fully-rounded white card, and the Explore (nav cards) section below it is white.
 - **About (merged into Home)**: Our Story, How We Met, The Venue (with optional venue photo), Ceremony/Reception cards, and FAQ — all appear below the home intro; nav "About" link auto-scrolls to `#about` anchor; `/about` redirects there; "Get Directions" renders as a styled pill button with a map-pin icon when a venue address is set
 - **Timeline**: Interactive vertical timeline of relationship milestones with photos; scroll-triggered entrance animations
 - **Wedding Party**: Member cards with scroll-triggered animations; responsive images at 5 breakpoints
@@ -14,8 +14,8 @@
   - 🛍️ **Registry** — Product grid linked to Target and Amazon; shows thumbnail, title, price, description; clicking opens the product page directly
 - **RSVP**: Guest RSVP form with name verification against guest list. Per-person dietary answers: Vegetarian, Vegan, Gluten Free, Nut Allergy, Other (+ free text), **Kids' Meal** and **Not Eating** (a seat with no plate — the baby whose food comes with them; ticking it clears the rest)
 - **Animations**:
-  - Hero collapse (desktop): scroll down → hero condenses to strip + scattered polaroid photos fly in; scroll up → reverses
-  - Hero collapse (mobile): swipe up → hero squishes vertically into center third while top/bottom photos slide in from edges; swipe down reverses; particle burst (gold sparks + rose petals) fires at strip seams on both collapse and expand
+  - Hero collapse (wide layout, above 768px): scroll down → hero condenses to strip + scattered polaroid photos fly in; scroll up → reverses. Driven by a wheel **or** a finger, so a tablet and a phone held sideways animate like anything else — the layout is chosen on width, but the input is a separate question (see [Troubleshooting](Troubleshooting))
+  - Hero collapse (narrow layout, 768px and below): swipe up → hero squishes vertically into center third while top/bottom photos slide in from edges; swipe down reverses; particle burst (gold sparks + rose petals) fires at strip seams on both collapse and expand
   - Nav banner → island: full-width frosted glass bar morphs into floating pill on scroll (all pages); both desktop and mobile hero dispatches fire this simultaneously
   - FadeIn: scroll-triggered `fade`, `slide-up`, `slide-left`, `slide-right`, `scale` on page sections
   - HeartBurst: double-click/double-tap anywhere spawns floating hearts

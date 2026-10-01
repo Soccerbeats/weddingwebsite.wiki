@@ -69,3 +69,30 @@ against a real Postgres and now asserts the verb the UI actually sends.
 ---
 
 [← All pages](Home)
+
+## The home page animation is skipped on a tablet or a sideways phone
+
+**Symptom:** on a phone held portrait, and on a desktop, scrolling the home page
+plays the hero collapse. On a tablet — or the same phone turned on its side —
+scrolling skips it and lands on the collage immediately.
+
+**Cause:** the hero draws two layouts, a narrow one and a wide one, and picks
+between them on width (`max-width: 768px`). Until v0.9.104 it used that same
+width to decide what to *listen* to, and the wide path listened only for a mouse
+wheel. A tablet, or a phone in landscape, is wider than the breakpoint **and**
+has no wheel, so nothing was listening at all: the finger scrolled the page
+normally, the snap-to-collapsed guard saw the page had moved, and the hero
+arrived at the collage with no animation in between.
+
+**The thing to remember:** which layout to draw is a question about *width*;
+what someone is scrolling with is a question about their *pointer*. They are not
+the same question, and a breakpoint cannot answer both. The wide path now
+listens for touch as well as the wheel, and both inputs share the same collapse
+and expand so they cannot drift apart.
+
+**If it comes back:** run `npm run check:hero` against a server whose site
+config has a hero photo. It drives the real page at five viewport-and-input
+pairings — phone portrait, phone landscape, tablet portrait, tablet landscape
+and desktop — and asserts the page is held still while the hero animates rather
+than jumping. Every case reporting "has hero photos to animate" as a failure
+means the server has no hero image configured, not that the animation is broken.
