@@ -28,8 +28,8 @@ they are cheap to run before a commit.
 |---|---|
 | `npm run check:types` | `tsc --noEmit` over the app *and* the scripts |
 | `npm run lint` | ESLint |
-| `npm run check:honeymoon` | Distances, date maths, URL parsing, the calendar grid, `.ics` output, travel arcs and overnight legs, stay ranking, search ranking, seed integrity, journeys, time zones, the budget, opening hours, sunrise/sunset, the timeline with travel, the place panel's sections — 718 assertions |
-| `npm run check:honeymoon:ui` | The honeymoon portal in a real browser (38 checks): one place panel from every entry point, the itinerary toolbar, travel on the timeline, and the phone layout — no sideways scroll, nothing under 44px. Needs a browser and a server with honeymoon data: `BASE=… ADMIN_PASSWORD=…`, or `DEMO=1` against the demo. Manual, not CI |
+| `npm run check:honeymoon` | Distances, date maths, URL parsing, the calendar grid, `.ics` output, travel arcs and overnight legs, stay ranking, search ranking, seed integrity, journeys, time zones, the budget, opening hours, sunrise/sunset, the timeline with travel, the place panel's sections and travel documents — 743 assertions |
+| `npm run check:honeymoon:ui` | The honeymoon portal in a real browser (53 checks, none of which write): one place panel from every entry point, the itinerary toolbar, travel on the timeline, and the phone layout — no sideways scroll, nothing under 44px. Needs a browser and a server with honeymoon data: `BASE=… ADMIN_PASSWORD=…`, or `DEMO=1` against the demo. Manual, not CI |
 | `npm run check:seating` | Who takes a chair (a party member who declined takes none), seat-index allocation, moves, swaps, gathering a split party, auto-seating, the plan's warnings, and the export: tallies, vendor plates, the grand total, the spreadsheet and the one-page fit maths — 199 assertions |
 | `npm run check:changelog` | The changelog parser against fixtures *and* the real `CHANGELOG.md` — 56 assertions |
 | `npm run check:photos` | The photo route: thumbs, resizing, 404s, the traversal guard |

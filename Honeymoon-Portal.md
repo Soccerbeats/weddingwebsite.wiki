@@ -49,8 +49,8 @@ hiding a stop you deliberately planned would break its route.
 
 *As of v0.10.0, when the portal was reorganised and rebuilt for phones.*
 
-**Nine tabs:** Overview, Today, Itinerary, Map, Places, Travel, Checklist, Guide
-and Settings. **Stays and Excursions are segments of Places** — *All · Stays ·
+**Ten tabs:** Overview, Today, Itinerary, Map, Places, Travel, Checklist, Files,
+Guide and Settings. **Stays and Excursions are segments of Places** — *All · Stays ·
 Excursions* at the left of its toolbar — sharing one card, one panel and one
 toolbar; Stays keeps Ranking, Compare and the price watch. `/stays` and
 `/excursions` still work and land on their segment.
@@ -74,11 +74,39 @@ select box, because those are done twenty at a sitting.
 
 **On a phone** (below 768px) the site's nav and the admin bar step aside and the
 portal draws one slim bar — back, the trip's name, search — with **tabs along the
-bottom**: Today, Itinerary, Map, Places, More. Panels come up from the bottom. The
+bottom**: Today, Itinerary, Map, Places, More (which holds Overview, Travel,
+Checklist, Files, Guide and Settings). Panels come up from the bottom. The
 itinerary shows **one day at a time**, with a strip of days and a sideways swipe,
 and its timeline becomes a **vertical agenda**. Compare becomes swipeable cards.
 Reordering is **⋯ → Move up / Move down** on a stop and **▲ / ▼** on the stay
 ranking, because a drag fights the scroll. Every control is at least 44px.
+
+## Files
+
+**Files tab** (since v0.10.1; documents used to be a card in Settings). A file
+explorer for the travel documents: passports, visas, insurance, tickets,
+vaccination cards, booking confirmations — images or PDFs up to 25 MB.
+
+- **Folders** down the side by kind and by person (unassigned files are
+  *Shared*), with counts; on a phone they are a row of chips. **Grid** of
+  thumbnails or **List**, and search across names and notes.
+- **Click a file** and it opens big — the image, or the PDF itself — with ‹ ›
+  and the arrow keys to step through the folder. Its details are editable in
+  place: what it is, whose, when it expires, what it is for (a place or a travel
+  leg), notes. Delete is undoable.
+- **Add files** with the button or by dropping them anywhere on the page. What a
+  file is gets guessed from its name (`Boarding pass SQ938.png` → Ticket, `AXA
+  policy.pdf` → Insurance); a name that says nothing takes the folder you dropped
+  it into.
+- **Warnings**: a passport with under six months left after the last day of the
+  trip (many countries refuse entry on that), or a passport, visa or policy that
+  runs out before or during the trip, is flagged on its file and at the top. No
+  passport on file is said once.
+- **Offline**: opening Files or Today with a connection hands every document to
+  the portal's offline store, so they open with no signal; a deleted file is
+  dropped from it. The tab shows *Saved for offline: n of m*. (Before v0.10.1
+  the portal promised this and did not do it.)
+- Documents never appear on a read-only share link.
 
 ## Today, and the trip itself
 
@@ -715,7 +743,9 @@ structure and stops onto the end of the trip, and a stop's ⋯ menu can **move i
 to another day**, or **Move up / Move down**. **🖨 Print** (in the toolbar's ⋯)
 produces a clean day-by-day sheet with no admin chrome — every day, its travel
 legs, its stops and the guide notes, on paper you can fold into a passport.
-**🗓 Export to a calendar** is the same `.ics` as Settings.
+**🗓 Export to a calendar** is the same `.ics` as Settings. On a phone the
+**Calendar** view is a month of squares — the date, the trip day, a dot per stop
+and ✈ for travel — and tapping a day opens it.
 
 **The toolbar stays put** as the days scroll: **▤ Stacked / ⏱ Clock** (Timeline
 only) on the left, then **☰ Days / ▤ Timeline / 🗓 Calendar**, then ⋯. The
@@ -946,6 +976,11 @@ rather than scrolling inside a fixed box.
 side: press on the first day you're away and release on the last. The range
 shades as you drag, either end can be picked up and moved afterwards, and
 **Quick set** does 7 / 10 / 14 days from the current start.
+
+**On a phone or tablet the calendar is locked** until you tap **Change dates**,
+so scrolling the page never drags out a new trip; it locks itself again once a
+range is set. A mouse or trackpad is never locked. (Until v0.10.1 the month
+arrows also did nothing — the calendar swallowed their clicks.)
 
 Setting the range **builds the day rows to match it**, which is the point — a
 fourteen-night trip stops being fourteen presses of *+ Add day*. Moving the whole
