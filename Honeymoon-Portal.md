@@ -45,12 +45,40 @@ bearings while reviewing: lasso the ones that look right, Mark reviewed. Anythin
 actually scheduled on a day still shows in that day's view regardless, since
 hiding a stop you deliberately planned would break its route.
 
-**Every tab uses the full window width.** The map owns the viewport outright and
-never scrolls; the others scroll inside their own container so the heading and
-tab bar stay put. Tabs that would read badly as one very wide column lay
-themselves out in responsive columns instead — Itinerary shows days two or three
-abreast, Guide does the same for regions and notes, and Settings puts its cards
-side by side rather than stretching a text input across the screen.
+## How the portal is laid out
+
+*As of v0.10.0, when the portal was reorganised and rebuilt for phones.*
+
+**Nine tabs:** Overview, Today, Itinerary, Map, Places, Travel, Checklist, Guide
+and Settings. **Stays and Excursions are segments of Places** — *All · Stays ·
+Excursions* at the left of its toolbar — sharing one card, one panel and one
+toolbar; Stays keeps Ranking, Compare and the price watch. `/stays` and
+`/excursions` still work and land on their segment.
+
+**Every tab has the same toolbar** along its top, pinned as the page scrolls:
+view switches on the left, the one main action and a **⋯** menu on the right.
+Whatever narrows a list sits behind one **Filters** button, with what is switched
+on shown as chips you can remove one at a time. Help text is behind **ⓘ**.
+
+**One place panel.** Click a place anywhere — a map pin, a Places row, a stay or
+excursion card, a stop on a day, the hotel on a day's *Sleep* line, a calendar
+day, a search hit, the Overview's shortlist — and the same panel opens with the
+same sections: *on the trip, where, booking & cost, the stay* (stays only)*,
+practical, notes & links, what you two think, photos, nearby*. It reads first and
+edits in place: click a field, change it, and it saves when you leave it. **Edit
+everything** swaps in the full form (pin search, links, region, country) inside
+the same panel. On a laptop it slides in from the right and the map beside it
+stays usable — click another pin and the panel switches to it. Cards no longer
+edit themselves; they show the place, and keep only the rating pills and the
+select box, because those are done twenty at a sitting.
+
+**On a phone** (below 768px) the site's nav and the admin bar step aside and the
+portal draws one slim bar — back, the trip's name, search — with **tabs along the
+bottom**: Today, Itinerary, Map, Places, More. Panels come up from the bottom. The
+itinerary shows **one day at a time**, with a strip of days and a sideways swipe,
+and its timeline becomes a **vertical agenda**. Compare becomes swipeable cards.
+Reordering is **⋯ → Move up / Move down** on a stop and **▲ / ▼** on the stay
+ranking, because a drag fights the scroll. Every control is at least 44px.
 
 ## Today, and the trip itself
 
@@ -269,11 +297,11 @@ Bare keys are ignored while you are typing in a field.
 
 ## Dashboard
 
-**Dashboard** is the landing page — the whole trip on one screen, and it is
-literally one screen: the layout fills the window with no scrollbar and no dead
-space, at any resolution down to a 1280×800 laptop. Cards flex to the space
-available and long lists scroll *inside* their own card. Below the point where
-nothing could fit, the page scrolls rather than crushing everything.
+**Overview** (the Dashboard until v0.10.0) is the landing page — the whole trip
+on one page. It is an ordinary page that grows to fit its cards: until v0.10.0 it
+forced itself into the window, which cut cards off mid-row on a laptop and
+stacked them on top of each other on a phone. Long lists scroll inside their
+card. **⬇ Download offline copy** sits in its toolbar.
 
 Its map shows **confirmed pins only** — an unconfirmed pin is a guess, and an
 overview built from guesses is worse than a smaller honest one — with **your
@@ -289,9 +317,9 @@ The cost figure only counts entries that actually have a number in them, says ho
 many it couldn't price, and ignores nights and headcount — it's a sense of scale,
 not a budget, and it says so on the card.
 
-**Every tab is its own URL** — `/admin/honeymoon`, `/map`, `/itinerary`,
-`/travel`, `/places`, `/stays`, `/excursions`, `/checklist`, `/guide`,
-`/settings`. A refresh keeps you where you were, and each view is bookmarkable.
+**Every tab is its own URL** — `/admin/honeymoon`, `/today`, `/map`,
+`/itinerary`, `/travel`, `/places` (with `/stays` and `/excursions` as its
+segments), `/checklist`, `/guide`, `/settings`. A refresh keeps you where you were, and each view is bookmarkable.
 One shared data load backs them all, so moving between them doesn't refetch.
 
 **The map keeps your view.** Toggling layers never re-frames it — pan and zoom
@@ -344,9 +372,9 @@ at all, because a hundred-metre stroll drawn as an arc would be a lie about the
 route. Legs with no coordinates simply aren't drawn, and the counts line says how
 many are.
 
-## To Do
+## Checklist
 
-**To Do tab.** A checklist for everything that isn't a place — visas, jabs,
+**Checklist tab** (called To Do until v0.10.0). A checklist for everything that isn't a place — visas, jabs,
 insurance, the house-sitter. **Ticking an item asks what happened** — a booking
 reference, an outcome, anything worth remembering — and the note shows under the
 item afterwards (click it to edit). The tick saves first, so skipping the note
@@ -359,8 +387,12 @@ wrong for someone else's trip. Progress shows on the dashboard.
 ## Map
 
 **Map tab.** The map runs **full-bleed** — it fills the whole content area edge to
-edge and top to bottom, and nothing on this tab scrolls. The filter row sits
-above it and decides *which pins are shown*; everything that acts on the map
+edge and top to bottom, and nothing on this tab scrolls. One row sits above it:
+the country (saved with the trip), **Filters** (day, source, region, type,
+status), the **⚠ Unconfirmed** and **🗓 Itinerary** overlays, and a ⋯ menu with
+the base map and how pins are coloured. The legend is a chip bottom-left that
+opens on a tap. Clicking a pin opens the place panel beside the map. The row
+decides *which pins are shown*; everything that acts on the map
 floats **over** it rather than taking height from it — the legend bottom-left,
 the itinerary top-left, and the tools top-right.
 
@@ -474,10 +506,10 @@ same top-right column, with an *Open in Google Maps* link.
 
 ## Stays
 
-**Stays tab.** A shortlist for accommodation. Paste (or drop) **Booking.com links
+**Stays** — a segment of Places since v0.10.0. A shortlist for accommodation. Paste (or drop) **Booking.com links
 — one per line, several at once** — and each becomes a candidate. Rate them
 **👍 Interested / 😐 Mid tier / 👎 Not interested** (click the active one again to
-clear it), filter by rating, and add price and notes inline. **Preview** opens the
+clear it), filter by rating, and add price and notes in the place panel. **Preview** opens the
 listing in a popup inside the portal, with an *Open in a tab* escape hatch.
 
 Mid tier exists because most of a shortlist is neither a yes nor a no, and forcing
@@ -680,11 +712,26 @@ and drag it up the trip.
 Each day also takes a **note** (via its ⋯ menu) and so does each stop — for the
 booking ref, what to bring, who to ask for. **Duplicate day** copies a day's
 structure and stops onto the end of the trip, and a stop's ⋯ menu can **move it
-to another day**. **🖨 Print** produces a clean day-by-day sheet with no admin
-chrome — every day, its travel legs, its stops and the guide notes, on paper you
-can fold into a passport. **🗓 Export** is the same `.ics` as Settings.
+to another day**, or **Move up / Move down**. **🖨 Print** (in the toolbar's ⋯)
+produces a clean day-by-day sheet with no admin chrome — every day, its travel
+legs, its stops and the guide notes, on paper you can fold into a passport.
+**🗓 Export to a calendar** is the same `.ics` as Settings.
 
-**☰ Days / 🗓 Calendar**, top right, switches between the working list and the
+**The toolbar stays put** as the days scroll: **▤ Stacked / ⏱ Clock** (Timeline
+only) on the left, then **☰ Days / ▤ Timeline / 🗓 Calendar**, then ⋯. The
+"things to check" and "where you sleep" read-outs are one folded line under it.
+
+**Timeline** draws each day against the clock — **everything on it, travel
+included**. Flights, drives, boats and trains are striped in their mode's colour;
+an overnight flight runs to midnight on the day it leaves and from midnight on the
+day it lands. The stay's **check-out and check-in** times show as marks on the
+clock. Every item says when it starts *and* ends, in the trip's 12h/24h setting,
+and anything without a time is listed as *not timed yet* rather than being placed
+somewhere invented. *Stacked* is the day as one bar of slices in the order they
+happen; *Clock* lays them on an axis with travel in its own lane. On a phone the
+timeline is a vertical agenda instead.
+
+**☰ Days / 🗓 Calendar** switch between the working list and the
 trip on a real calendar — every month it touches, Sunday-first, with the days
 either side shown greyed so you can see the shape of it against the month. Each
 trip day is a tile with its title, travel legs and first three stops; click one
