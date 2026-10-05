@@ -78,3 +78,5 @@ this page is on it, and you need no password to look. Full write-up:
 ---
 
 [← All pages](Home)
+
+- **Offline**: installed to a phone's home screen, the whole site saves itself and opens with no connection, showing what it last saw; changes made offline say they were not saved. See [Offline](Offline)

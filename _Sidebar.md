@@ -17,6 +17,7 @@
 - [Finances](Finances)
 - [Honeymoon Portal](Honeymoon-Portal)
 - [Content and Settings](Content-and-Settings)
+- [Offline](Offline)
 
 **How it works**
 
